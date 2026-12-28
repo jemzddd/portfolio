@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Activity 1 | Documentary</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="activity1.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+</head>
+
+<body>
+
+    <div class="act-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="act-side">
+
+            <a href="index.html" class="act-btn">&#8962; Home</a>
+            <a href="internship.html" class="act-btn secondary">&#8592; Back to Internship</a>
+
+            <div>
+                <h2 class="act-side-title">Activity 1</h2>
+                <p class="act-side-sub">Documentary</p>
+            </div>
+
+            <ul class="act-menu">
+                <li><a href="#introduction" class="active">Introduction</a></li>
+                <li><a href="#chapter-1">Chapter 1</a></li>
+                <li><a href="#chapter-2">Chapter 2</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+            <nav class="act-tabs-box" aria-label="Choose an activity">
+                <p class="act-tabs-label">Choose activity</p>
+                <ul class="act-tabs">
+                    <li><a href="activity1.html" class="current" aria-current="page">1</a></li>
+                    <li><a href="activity2.html">2</a></li>
+                    <li><a href="activity3.html">3</a></li>
+                    <li><a href="activity4.html">4</a></li>
+                    <li><a href="activity5.html">5</a></li>
+                </ul>
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="act-main documentary">
+
+            <!-- DOCUMENTARY COVER -->
+            <header class="hero">
+
+                <p class="hero-label">Technical Documentation</p>
+
+                <h1>Securing the HPC Server Infrastructure</h1>
+
+                <p class="hero-description">
+                    A record of how access to an HPE ProLiant DL380 Gen11 server was
+                    secured at three levels: the operating system, the remote
+                    management controller (iLO 6), and the network switch.
+                </p>
+
+                <ul class="hero-tags">
+                    <li>HPE ProLiant DL380 Gen11</li>
+                    <li>AlmaLinux</li>
+                    <li>HPE iLO 6</li>
+                    <li>HPE Comware 5710</li>
+                </ul>
+
+            </header>
+
+
+            <!-- INTRODUCTION -->
+            <section class="intro" id="introduction">
+
+                <h2>Introduction</h2>
+
+                <p>
+                    This activity documents hands-on work done on the server
+                    environment deployed for the Technological University of the
+                    Philippines (TUP) high-performance computing (HPC) setup. It
+                    follows the as-built documentation approach: record what was
+                    configured, how it was verified, and what was learned, so the
+                    environment can be maintained, audited, and reproduced later.
+                </p>
+
+                <p>
+                    The goal was simple but important. A newly installed server
+                    is only as safe as its weakest entry point, so access was
+                    tightened in three layers: the root account of the operating
+                    system, the user account of the iLO 6 management controller,
+                    and an access control list (ACL) on the network switch that
+                    allows only approved administrator computers to connect.
+                </p>
+
+                <h3>Documentation at a glance</h3>
+
+                <dl class="facts">
+                    <div>
+                        <dt>Project</dt>
+                        <dd>TUP server and network infrastructure deployment</dd>
+                    </div>
+                    <div>
+                        <dt>Server</dt>
+                        <dd>HPE ProLiant DL380 Gen11</dd>
+                    </div>
+                    <div>
+                        <dt>Operating system</dt>
+                        <dd>AlmaLinux (host: almalinux1)</dd>
+                    </div>
+                    <div>
+                        <dt>Remote management</dt>
+                        <dd>HPE Integrated Lights-Out (iLO 6)</dd>
+                    </div>
+                    <div>
+                        <dt>Network switch</dt>
+                        <dd>HPE Networking Comware 5710</dd>
+                    </div>
+                    <div>
+                        <dt>Intended readers</dt>
+                        <dd>IT administrators and support personnel</dd>
+                    </div>
+                </dl>
+
+                <h3>Equipment used</h3>
+
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Equipment</th>
+                            <th>Role in this activity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HPE ProLiant DL380 Gen11 Server</td>
+                            <td>Enterprise rack server with Intel Xeon Scalable processors, DDR5 memory, PCIe Gen5, and iLO 6 for secure remote management.</td>
+                        </tr>
+                        <tr>
+                            <td>HPE Networking Comware 5710 Switch</td>
+                            <td>Layer 2/Layer 3 managed switch that connects the server to the network and enforces the access rules.</td>
+                        </tr>
+                        <tr>
+                            <td>Ethernet cable</td>
+                            <td>Network link between the server, the switch, and the management computer.</td>
+                        </tr>
+                        <tr>
+                            <td>Rack cabinet</td>
+                            <td>Houses the equipment with proper mounting, airflow, and cable management.</td>
+                        </tr>
+                        <tr>
+                            <td>PC or laptop (optional)</td>
+                            <td>Management workstation used to reach iLO 6, open console or SSH sessions, and configure the switch.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </section>
+
+
+            <!-- CHAPTER 1 -->
+            <section class="chapter" id="chapter-1">
+
+                <span class="chapter-number">CHAPTER 01</span>
+
+                <h2>Securing Server Credentials</h2>
+
+                <p>
+                    A server that is freshly installed or handed over often still
+                    uses a known or default password. Replacing those credentials
+                    is the first step in securing it, and it has to be done in two
+                    places: inside the operating system and in the iLO 6
+                    management controller.
+                </p>
+
+                <h3>1.1 Setting the root password on AlmaLinux</h3>
+
+                <figure>
+                    <img src="images/act1-1.jpg"
+                         alt="Terminal on almalinux1 showing the passwd root command and the New password prompt">
+
+                    <figcaption>
+                        Figure 1. The root password change on host almalinux1: the
+                        passwd root command and its "New password:" prompt.
+                    </figcaption>
+                </figure>
+
+                <p>
+                    The server runs AlmaLinux, a Linux distribution that is
+                    compatible with Red Hat Enterprise Linux. While logged in as
+                    root, the command <code>passwd root</code> was entered. The
+                    system replies <em>Changing password for user root.</em> and
+                    waits at the <em>New password:</em> prompt shown in Figure 1.
+                </p>
+
+                <p>
+                    Nothing appears on screen while the password is typed, and the
+                    cursor does not move. This is normal Linux behavior and
+                    prevents anyone looking at the screen from seeing the
+                    password. The system then asks for the password a second time
+                    to confirm it was typed correctly.
+                </p>
+
+                <div class="callout note">
+                    <strong>Good practice</strong>
+                    <p>
+                        Choose a long passphrase that follows the organization's
+                        password policy, and never include it in screenshots or
+                        documents. The photo above was taken at the prompt, before
+                        anything was typed, so no secret is visible.
+                    </p>
+                </div>
+
+                <h3>1.2 Changing the HPE iLO 6 user account credentials</h3>
+
+                <p>
+                    iLO 6 is the management controller built into the server. It
+                    allows an administrator to power the machine on or off, view
+                    its console, and monitor its health from a web browser, even
+                    when the operating system is not running. Anyone who controls
+                    iLO effectively controls the server, so its credentials must be
+                    changed as well.
+                </p>
+
+                <p><strong>Prerequisites</strong></p>
+
+                <ul class="checklist">
+                    <li>HPE ProLiant DL380 Gen11 server</li>
+                    <li>Network connectivity to the iLO management interface</li>
+                    <li>Administrator privileges</li>
+                    <li>A web browser</li>
+                </ul>
+
+                <p><strong>Procedure</strong></p>
+
+                <ol class="steps">
+                    <li>Open the iLO 6 web interface by entering the iLO IP address in the browser.</li>
+                    <li>Sign in with the current administrator username and password.</li>
+                    <li>Go to <strong>User Administration</strong>.</li>
+                    <li>Select the user account to change.</li>
+                    <li>Modify the username, if applicable (see the note below).</li>
+                    <li>Change the password.</li>
+                    <li>Verify the user privileges.</li>
+                    <li>Save the configuration.</li>
+                    <li>Sign out and verify that the new credentials work.</li>
+                </ol>
+
+                <div class="callout warning">
+                    <strong>Firmware note</strong>
+                    <p>
+                        Depending on the iLO firmware version, renaming an existing
+                        account may not be supported. In that case, create a new
+                        user with the desired name and privileges, confirm that it
+                        can sign in, and only then remove the old account.
+                    </p>
+                </div>
+
+                <div class="callout warning">
+                    <strong>Security note</strong>
+                    <p>
+                        The actual usernames, passwords, and IP addresses are
+                        deliberately not published on this page.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- CHAPTER 2 -->
+            <section class="chapter" id="chapter-2">
+
+                <span class="chapter-number">CHAPTER 02</span>
+
+                <h2>Restricting Network Access</h2>
+
+                <p>
+                    Strong passwords help, but they still leave the login pages
+                    reachable from every computer on the network. IP whitelisting
+                    closes that gap. An ACL on the HPE Comware switch lists the
+                    administrator computers that are allowed through and blocks
+                    everyone else before they ever reach the server.
+                </p>
+
+
+                <h3>Configuring IP whitelisting on the switch</h3>
+
+                <ol class="steps">
+                    <li>Connect to the switch and log in with the administrator account.</li>
+                    <li>Enter system view.</li>
+                    <li>Create an ACL.</li>
+                    <li>Add a rule that permits each administrator IP address.</li>
+                    <li>Add a final rule that denies everyone else.</li>
+                    <li>Exit the ACL configuration.</li>
+                    <li>Apply the ACL.</li>
+                    <li>Save the configuration.</li>
+                    <li>Verify the configuration.</li>
+                    <li>Test from an allowed address and from a non-allowed address.</li>
+                </ol>
+
+                <pre class="code"><code>&lt;HPE&gt; system-view
+# create the ACL and permit each administrator address, then:
+rule deny ip</code></pre>
+
+                <p>
+                    With the final deny rule in place, only the listed
+                    administrator computers are allowed to connect.
+                </p>
+
+                <div class="callout note">
+                    <strong>Why order matters</strong>
+                    <p>
+                        The switch reads the rules in order. The permit rules for
+                        the administrators must come before the final deny rule,
+                        and the configuration must be saved, otherwise it will not
+                        survive a restart.
+                    </p>
+                </div>
+
+            </section>
+
+
+            
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULTS -->
+            <section class="chapter" id="results">
+
+                <span class="chapter-number">CHAPTER 03</span>
+
+                <h2>Results and Observations</h2>
+
+                <p>
+                    The configuration is verified by testing it from two kinds of
+                    computers: one whose address is on the whitelist and one whose
+                    address is not. The table shows what each test should return.
+                </p>
+
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Tested from</th>
+                            <th>Check</th>
+                            <th>Expected result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="4">Whitelisted administrator address</td>
+                            <td>Ping the server</td>
+                            <td class="pass">Replies received</td>
+                        </tr>
+                        <tr>
+                            <td>Open iLO</td>
+                            <td class="pass">Login page loads</td>
+                        </tr>
+                        <tr>
+                            <td>SSH</td>
+                            <td class="pass">Connection succeeds</td>
+                        </tr>
+                        <tr>
+                            <td>RDP</td>
+                            <td class="pass">Connection succeeds</td>
+                        </tr>
+                        <tr>
+                            <td>Any other address</td>
+                            <td>Ping, iLO, SSH, RDP</td>
+                            <td class="fail">Request timed out, connection refused, or unable to reach host</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                
+
+                <h3>Key findings</h3>
+
+                <ul class="findings">
+                    <li>
+                        <strong>Credentials must change at every layer.</strong>
+                        Changing only the operating system password would still
+                        leave iLO open with its old account.
+                    </li>
+                    <li>
+                        <strong>iLO is a high-value target.</strong>
+                        It gives power control and console access independent of
+                        the operating system, which is why it is also protected by
+                        the network ACL.
+                    </li>
+                    <li>
+                        <strong>Firmware limits can change the procedure.</strong>
+                        When an account cannot be renamed, the safe route is to
+                        create a new account, test it, and then remove the old one.
+                    </li>
+                    <li>
+                        <strong>Testing proves the rule works.</strong>
+                        A whitelist is only trustworthy once an allowed address
+                        connects and a blocked address fails.
+                    </li>
+                </ul>
+
+            </section>
+
+
+            <!-- CONCLUSION -->
+            <section class="conclusion" id="conclusion">
+
+                <h2>Conclusion and Reflection</h2>
+
+                <p>
+                    This activity showed that securing a server is not a single
+                    action but a set of layers that support one another. The root
+                    password protects the operating system, the iLO credentials
+                    protect the management controller, and the switch ACL decides
+                    who can even try to log in. If one layer fails, the others
+                    still stand in the way.
+                </p>
+
+                <h3>What I learned</h3>
+
+                <ul class="findings">
+                    <li>How to change the root password on an AlmaLinux server with <code>passwd</code>.</li>
+                    <li>How to update and verify user accounts in HPE iLO 6, including what to do when renaming is not supported.</li>
+                    <li>How an ACL on an HPE Comware switch whitelists administrator IP addresses and blocks all other traffic.</li>
+                    <li>Why every change has to be saved, tested, and documented before it counts as finished.</li>
+                </ul>
+
+                <p>
+                    Writing the steps down as as-built documentation is part of the
+                    work itself. A clear record lets another administrator repeat
+                    the setup, check it for mistakes, and keep it up to date
+                    whenever the environment changes.
+                </p>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                <p>ACTIVITY 01 | DOCUMENTARY PORTFOLIO</p>
+                <p>© 2026 All Rights Reserved</p>
+            </footer>
+
+        </main>
+    </div>
+
+
+    <!-- IMAGE ZOOM VIEWER -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" aria-label="Close image">×</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+        /* ----- Image zoom ----- */
+        const lightbox    = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+
+        document.querySelectorAll("figure img").forEach(function (img) {
+            img.addEventListener("click", function () {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("open");
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+        }
+
+        lightbox.addEventListener("click", closeLightbox);
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeLightbox();
+        });
+
+        /* ----- Sidebar menu highlights the section you are reading ----- */
+        const menuLinks = document.querySelectorAll(".act-menu a");
+        const sections = Array.from(menuLinks).map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+        });
+
+        function updateMenu() {
+            let current = 0;
+            sections.forEach(function (section, i) {
+                if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+                    current = i;
+                }
+            });
+            menuLinks.forEach(function (link, i) {
+                link.classList.toggle("active", i === current);
+            });
+        }
+
+        window.addEventListener("scroll", updateMenu, { passive: true });
+        updateMenu();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Resume | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <style>
+
+    /* =================================
+       RESUME & CV BUTTONS
+    ================================= */
+
+    .doc-buttons {
+        position: fixed;
+        top: 25px;
+        right: 35px;
+        display: flex;
+        gap: 15px;
+        z-index: 1000;
+    }
+
+    .doc-btn-group {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .doc-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 20px;
+
+        background: linear-gradient(135deg, #123B65, #1E6091);
+        color: #ffffff;
+
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 8px;
+
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 1px;
+
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .doc-btn:hover {
+        background: linear-gradient(135deg, #1E6091, #4A90B8);
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(30,96,145,0.4);
+    }
+
+    .doc-btn.download {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+
+        background: #071B33;
+        border: 1px solid #4A90B8;
+
+        font-size: 21px;
+    }
+
+    /* =================================
+       WHITE RESUME CONTAINER
+    ================================= */
+
+    .resume-container {
+        max-width: 1000px;
+        margin: 120px auto 50px;
+        padding: 40px;
+
+        background: #ffffff;
+        color: #071B33;
+
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    .resume-header {
+        text-align: center;
+        border-bottom: 3px solid #1E6091;
+        padding-bottom: 25px;
+    }
+
+    .resume-header h1 {
+        font-size: 30px;
+        color: #123B65;
+    }
+
+    .resume-header h3 {
+        font-size: 15px;
+        font-weight: normal;
+        color: #071B33;
+    }
+
+    .resume-header p {
+        color: #071B33;
+    }
+
+    .resume-section {
+        margin-top: 30px;
+    }
+
+    .resume-section h2 {
+        color: #123B65;
+        border-bottom: 2px solid #4A90B8;
+        padding-bottom: 8px;
+        font-size: 20px;
+    }
+
+    .resume-section p,
+    .resume-section li {
+        color: #071B33;
+        line-height: 1.6;
+    }
+
+    .resume-item {
+        margin: 20px 0;
+    }
+
+    .resume-item h3 {
+        color: #1E6091;
+    }
+
+    .date {
+        color: #555555;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    /* =================================
+       SKILLS
+    ================================= */
+
+    .skills-container {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .skill-category {
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .skill-category h3 {
+        color: #1E6091;
+    }
+
+    .skill-category li {
+        margin-bottom: 8px;
+    }
+
+    /* =================================
+       OTHER BUTTONS
+    ================================= */
+
+    .back-button,
+    .view-button {
+        display: inline-block;
+        padding: 9px 16px;
+        margin-top: 10px;
+
+        background: #123B65;
+        color: #ffffff;
+
+        text-decoration: none;
+        border-radius: 6px;
+
+        transition: 0.3s ease;
+    }
+
+    .back-button:hover,
+    .view-button:hover {
+        background: #4A90B8;
+        color: white;
+    }
+
+    /* =================================
+       CONTACT INFORMATION
+    ================================= */
+
+    .contact-details p {
+        margin: 10px 0;
+    }
+
+    .contact-details a {
+        color: #1E6091;
+        overflow-wrap: anywhere;
+    }
+
+    /* =================================
+       FOOTER
+    ================================= */
+
+    .resume-footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #aaaaaa;
+        color: #555555;
+    }
+
+    /* =================================
+       PDF PREVIEW MODAL
+    ================================= */
+
+    .pdf-modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+
+        inset: 0;
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0,0,0,0.80);
+        backdrop-filter: blur(8px);
+
+        justify-content: center;
+        align-items: center;
+
+        padding: 20px;
+        box-sizing: border-box;
+
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .pdf-modal.active {
+        display: flex;
+        opacity: 1;
+    }
+
+    .pdf-modal-content {
+        width: 90%;
+        max-width: 1100px;
+        height: 90vh;
+
+        background: #ffffff;
+
+        border: 1px solid #4A90B8;
+        border-radius: 15px;
+
+        overflow: hidden;
+
+        box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+
+        transform: scale(0.85) translateY(30px);
+        opacity: 0;
+
+        transition: all 0.35s ease;
+    }
+
+    .pdf-modal.active .pdf-modal-content {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+
+    /* MODAL HEADER */
+
+    .pdf-modal-header {
+        height: 60px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 0 20px;
+
+        background: linear-gradient(135deg, #071B33, #123B65);
+
+        border-bottom: 1px solid #4A90B8;
+    }
+
+    .pdf-modal-header h2 {
+        color: white;
+        font-size: 18px;
+    }
+
+    .pdf-modal-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    /* MODAL DOWNLOAD */
+
+    .pdf-download-btn {
+        padding: 9px 16px;
+
+        background: #1E6091;
+        color: white;
+
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 1px;
+
+        border-radius: 6px;
+        transition: 0.3s ease;
+    }
+
+    .pdf-download-btn:hover {
+        background: #4A90B8;
+        transform: translateY(-2px);
+    }
+
+    /* CLOSE BUTTON */
+
+    .pdf-close {
+        background: transparent;
+        border: none;
+
+        color: white;
+        font-size: 32px;
+
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .pdf-close:hover {
+        color: #4A90B8;
+        transform: rotate(90deg);
+    }
+
+    /* PDF VIEWER */
+
+    .pdf-viewer {
+        width: 100%;
+        height: calc(100% - 60px);
+        background: #ffffff;
+    }
+
+    .pdf-viewer iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    /* =================================
+       RESPONSIVE DESIGN
+    ================================= */
+
+    @media (max-width: 600px) {
+
+        .doc-buttons {
+            position: relative;
+            top: auto;
+            right: auto;
+
+            justify-content: center;
+            flex-wrap: wrap;
+
+            margin: 100px 10px 20px;
+            gap: 10px;
+        }
+
+        .resume-container {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+
+        .resume-header h1 {
+            font-size: 23px;
+        }
+
+        .pdf-modal {
+            padding: 8px;
+        }
+
+        .pdf-modal-content {
+            width: 100%;
+            height: 85vh;
+        }
+
+        .pdf-modal-header {
+            padding: 0 10px;
+        }
+
+        .pdf-modal-header h2 {
+            font-size: 13px;
+        }
+
+        .pdf-modal-actions {
+            gap: 8px;
+        }
+
+        .pdf-download-btn {
+            padding: 8px;
+            font-size: 10px;
+        }
+
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =================================
+         LOGO
+    ================================= -->
+
+    <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="My Portfolio Logo">
+    </a>
+
+
+    <!-- =================================
+         RESUME & CV BUTTONS
+    ================================= -->
+
+    <div class="doc-buttons">
+
+        <div class="doc-btn-group">
+
+            <button type="button" class="doc-btn"
+                onclick="openPDF('resume.pdf', 'My Resume')">
+                VIEW RESUME
+            </button>
+
+            <a href="resume.pdf"
+                download="Jossef-Daysor-Resume.pdf"
+                class="doc-btn download"
+                title="Download Resume"
+                aria-label="Download Resume">
+                &darr;
+            </a>
+
+        </div>
+
+        <div class="doc-btn-group">
+
+            <button type="button" class="doc-btn"
+                onclick="openPDF('cv.pdf', 'My Curriculum Vitae')">
+                VIEW CV
+            </button>
+
+            <a href="cv.pdf"
+                download="Jossef-Daysor-CV.pdf"
+                class="doc-btn download"
+                title="Download CV"
+                aria-label="Download CV">
+                &darr;
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         MAIN RESUME CONTENT
+    ================================= -->
+
+    <main class="resume-container">
+
+        <!-- HEADER -->
+
+        <header class="resume-header">
+
+            <div class="header-content">
+
+                <h1>JOSSEF EUSEBIO MIGUEL Z. DAYSOR</h1>
+
+                <h3>
+                    Francisco Homes-Guijo Phase-H
+                    San Jose Del Monte, Bulacan
+                </h3>
+
+                <p>
+                    jossefeusebiomigueldaysor@gmail.com /
+                    jemthegreat2728@gmail.com
+                </p>
+
+            </div>
+
+            <a href="index.html" class="back-button">
+                &larr; BACK TO HOME
+            </a>
+
+        </header>
+
+
+        <!-- SUMMARY -->
+
+        <section class="resume-section">
+
+            <h2>SUMMARY</h2>
+
+            <p>
+                Computer Engineering Technology graduate seeking an
+                entry-level role in software development or IT.
+                Brings foundational programming, web development,
+                microcontroller, networking, and problem-solving
+                skills, with hands-on academic and training experience
+                in software, embedded systems, and IT projects.
+                Eager to gain practical industry experience,
+                contribute to organizational goals, and grow as a
+                technology professional.
+            </p>
+
+        </section>
+
+
+        <!-- EDUCATION -->
+
+        <section class="resume-section">
+
+            <h2>EDUCATIONAL BACKGROUND</h2>
+
+            <div class="resume-item">
+
+                <h3>TECHNOLOGICAL UNIVERSITY OF THE PHILIPPINES - MANILA</h3>
+
+                <span class="date">2021 - 2026</span>
+
+                <p>
+                    Bachelor of Engineering Technology Major in
+                    Computer Engineering Technology
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+
+        <section class="resume-section">
+
+            <h2>SKILLS</h2>
+
+            <div class="skills-container">
+
+                <div class="skill-category">
+
+                    <h3>Technical Skills</h3>
+
+                    <ul>
+                        <li>C++, Python, Java, PHP</li>
+                        <li>HTML, CSS, JavaScript</li>
+                        <li>Hardware and Software Troubleshooting</li>
+                        <li>Embedded Systems Programming</li>
+                        <li>MySQL, SQLite, Firebase</li>
+                    </ul>
+
+                </div>
+
+                <div class="skill-category">
+
+                    <h3>Personal Skills</h3>
+
+                    <ul>
+                        <li>Communication</li>
+                        <li>Problem Solving</li>
+                        <li>Teamwork</li>
+                        <li>Time Management</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERNSHIP EXPERIENCE -->
+
+        <section class="resume-section">
+
+            <h2>INTERNSHIP EXPERIENCE</h2>
+
+            <div class="resume-item">
+
+                <h3>TECHNICAL ASSISTANT ENGINEER</h3>
+
+                <span class="date">FEBRUARY 2026 - JULY 2026</span>
+
+                <p>
+                    Information Management and Computer Engineering Department
+                </p>
+
+                <p>
+                    Integrated Research and Technology Center
+                </p>
+
+                <a href="internship.html" class="back-button">
+                    VIEW EXPERIENCE
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS & ACHIEVEMENTS -->
+
+        <section class="resume-section">
+
+            <h2>PROJECTS & ACHIEVEMENTS</h2>
+
+            <div class="resume-item">
+
+                <h3>Audio and Motion Monitoring Surveillance System</h3>
+
+                <ul>
+                    <li>Implementation of YOLOv8 in CCTV Camera</li>
+                    <li>Using Grove Sound Sensor for Sound Detection</li>
+                    <li>Creating database for monitoring dashboard</li>
+                </ul>
+
+                <a href="thesis.html" class="view-button">
+                    VIEW
+                </a>
+
+            </div>
+
+            <div class="resume-item">
+
+                <h3>Achievement / Certification</h3>
+
+                <ul>
+                    <li>CCNA through NetAcad</li>
+                    <li>LEVEL IT UP - Web Essential Series</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT INFORMATION -->
+
+        <section class="resume-section">
+
+            <h2>CONTACT INFORMATION</h2>
+
+            <div class="contact-details">
+
+                <p>
+                    <strong>Email:</strong>
+                    jossefeusebiomigueldaysor@gmail.com
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    +63 9382610388
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    SJDM Bulacan
+                </p>
+
+                <p>
+                    <strong>LinkedIn:</strong>
+                    <a href="https://www.linkedin.com/in/jossef-eusebio-miguel-daysor"
+                       target="_blank" rel="noopener">
+                        View LinkedIn Profile
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="resume-footer">
+
+            <p>© 2026 JOSSEF DAYSOR | PERSONAL PORTFOLIO</p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =================================
+         PDF PREVIEW POPUP
+    ================================= -->
+
+    <div id="pdfModal" class="pdf-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="pdfTitle">
+
+        <div class="pdf-modal-content">
+
+            <!-- MODAL HEADER -->
+
+            <div class="pdf-modal-header">
+
+                <h2 id="pdfTitle">Document Preview</h2>
+
+                <div class="pdf-modal-actions">
+
+                    <a id="pdfDownload"
+                       href="#"
+                       download
+                       class="pdf-download-btn">
+                        DOWNLOAD
+                    </a>
+
+                    <button type="button"
+                        class="pdf-close"
+                        onclick="closePDF()"
+                        aria-label="Close PDF preview">
+                        &times;
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- PDF VIEWER -->
+
+            <div class="pdf-viewer">
+
+                <iframe id="pdfFrame"
+                    src=""
+                    title="PDF Document Preview">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+    let pdfCloseTimer;
+
+    // OPEN PDF POPUP
+
+    function openPDF(file, title) {
+
+        const modal = document.getElementById("pdfModal");
+        const frame = document.getElementById("pdfFrame");
+        const pdfTitle = document.getElementById("pdfTitle");
+        const download = document.getElementById("pdfDownload");
+
+        // Cancel any pending close animation
+        clearTimeout(pdfCloseTimer);
+
+        // Load selected PDF
+        frame.src = file;
+        pdfTitle.textContent = title;
+
+        download.href = file;
+        download.download = file.split("/").pop();
+
+        // Show popup
+        modal.style.display = "flex";
+
+        document.body.style.overflow = "hidden";
+
+        requestAnimationFrame(() => {
+            modal.classList.add("active");
+        });
+
+        document.querySelector(".pdf-close").focus();
+    }
+
+
+    // CLOSE PDF POPUP
+
+    function closePDF() {
+
+        const modal = document.getElementById("pdfModal");
+        const frame = document.getElementById("pdfFrame");
+
+        if (!modal.classList.contains("active")) {
+            return;
+        }
+
+        modal.classList.remove("active");
+
+        clearTimeout(pdfCloseTimer);
+
+        pdfCloseTimer = setTimeout(() => {
+
+            modal.style.display = "none";
+            frame.src = "";
+
+        }, 350);
+
+        document.body.style.overflow = "";
+    }
+
+
+    // CLOSE WHEN CLICKING OUTSIDE
+
+    document.getElementById("pdfModal").addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closePDF();
+        }
+
+    });
+
+
+    // CLOSE USING ESCAPE KEY
+
+    document.addEventListener("keydown", function(event) {
+
+        const modal = document.getElementById("pdfModal");
+
+        if (event.key === "Escape" &&
+            modal.classList.contains("active")) {
+
+            closePDF();
+
+        }
+
+    });
+
+    </script>
+
+</body>
+</html>

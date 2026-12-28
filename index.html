@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/jpg" href="images/logo.png">
+    <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="My Portfolio Logo">
+</a>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- MAIN PROFILE CARD -->
+        <section class="profile-card">
+
+            <div class="profile-picture">
+                <img src="images/profile.jpg" alt="Profile Picture">
+            </div>
+
+            <div class="personal-info">
+
+                <div class="info-item">
+                    <h1>JEM DAYSOR</h1>
+                </div>
+
+                <div class="info-item">
+                    <h2>
+                        Hello! Welcome to my website portfolio.
+                        I hope you enjoy exploring my profile.
+                    </h2>
+                </div>
+
+            </div>
+
+            
+
+        </section>
+
+
+        <!-- ADDITIONAL CONTAINERS -->
+        <section class="portfolio-sections">
+
+            <!-- CONTAINER 1 -->
+            <div class="portfolio-box">
+                <h2>ABOUT ME</h2>
+                <p>
+                    Get to know more about my background,
+                    personal information, and educational journey.
+                </p>
+
+                <a href="about.html" class="section-button">
+                    EXPLORE →
+                </a>
+            </div>
+
+
+            <!-- CONTAINER 2: CERTIFICATIONS (image slider) -->
+            <div class="portfolio-box">
+                <h2>CERTIFICATIONS & DIPLOMA</h2>
+
+                <div class="cert-slider" id="certSlider">
+                    <div class="cert-track">
+                        <div class="cert-slide"><img src="images/cer1.jpg" alt="Certification 1"></div>
+                        <div class="cert-slide"><img src="images/cert2.jpg" alt="Certification 2"></div>
+                        <div class="cert-slide"><img src="images/cert3.jpg" alt="Certification 3"></div>
+                    </div>
+
+                    <button class="cert-btn prev" aria-label="Previous slide">‹</button>
+                    <button class="cert-btn next" aria-label="Next slide">›</button>
+
+                    <div class="cert-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+               
+            </div>
+
+
+            <!-- CONTAINER 3 -->
+            <div class="portfolio-box">
+                <h2>CAPSTONE STUDY</h2>
+                <p>
+                    Summary of our capstone project, including summary,abstract and conclusion of the project. This section highlights the key aspects and outcomes of our work.
+                </p>
+
+                <a href="thesis.html" class="section-button">
+                    EXPLORE →
+                </a>
+            </div>
+
+
+            <!-- CONTAINER 4 -->
+            <div class="portfolio-box">
+                <h2>INTERNSHIP EXPERIENCE</h2>
+                <p>
+                    Learn about my internship journey,
+                    assigned responsibilities, and work experiences.
+                </p>
+
+                <a href="internship.html" class="section-button">
+                    EXPLORE →
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="portfolio-footer">
+            <p>© 2026 Jem Daysor | My Portfolio</p>
+        </footer>
+
+    </main>
+
+    <!-- IMAGE ZOOM VIEWER -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" aria-label="Close image">×</button>
+    <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+    const lightbox    = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    document.querySelectorAll(".profile-picture img, .cert-slide img").forEach(img => {
+        img.addEventListener("click", () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add("open");
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("open");
+    }
+
+    lightbox.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeLightbox();
+    });
+</script>
+
+    <script>
+        const slider = document.getElementById("certSlider");
+        const track  = slider.querySelector(".cert-track");
+        const dots   = slider.querySelectorAll(".dot");
+        const total  = dots.length;
+        let current  = 0;
+        let timer;
+
+        function goTo(index) {
+            current = (index + total) % total;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            dots.forEach((d, i) => d.classList.toggle("active", i === current));
+        }
+
+        function startAuto() { timer = setInterval(() => goTo(current + 1), 3500); }
+        function resetAuto() { clearInterval(timer); startAuto(); }
+
+        slider.querySelector(".next").addEventListener("click", () => { goTo(current + 1); resetAuto(); });
+        slider.querySelector(".prev").addEventListener("click", () => { goTo(current - 1); resetAuto(); });
+        dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); resetAuto(); }));
+
+        startAuto();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 5 - Hydroponic Project for DepEd Nueva Ecija</title>
+
+   
+    <link rel="stylesheet" href="style.css">
+    
+
+    <style>
+        /* ===== Layout ===== */
+        .a5-layout {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 30px;
+            align-items: start;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 25px;
+        }
+
+        .a5-main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-width: 0;
+        }
+
+        /* ===== Sidebar ===== */
+        .a5-side {
+            position: sticky;
+            top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding: 25px;
+            background: rgba(5, 25, 48, 0.9);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .a5-side-title {
+            color: #a9d9ff;
+            font-size: 22px;
+            line-height: 1.3;
+        }
+
+        .a5-side-sub {
+            color: #91b9d8;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .a5-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .a5-menu a {
+            display: block;
+            padding: 9px 14px;
+            color: #c5d5e4;
+            font-size: 15px;
+            border-left: 3px solid transparent;
+            border-radius: 0 8px 8px 0;
+            transition: 0.25s ease;
+        }
+
+        .a5-menu a:hover {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.35);
+        }
+
+        .a5-menu a.active {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.5);
+            border-left-color: #7fe0a8;
+        }
+
+        /* ===== Home button + Activities tab ===== */
+        .a5-pager {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(173, 216, 255, 0.25);
+        }
+
+        .a5-btn {
+            display: block;
+            width: 65%;
+            padding: 11px 20px;
+            background: linear-gradient(135deg, #b9e3ff, #75bfff);
+            color: #071b33;
+            border: none;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .a5-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(117, 191, 255, 0.3);
+        }
+
+        .a5-btn:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .a5-btn.home {
+            background: transparent;
+            color: #b9e3ff;
+            border: 2px solid #75bfff;
+        }
+
+        .a5-btn.home:hover {
+            background: rgba(117, 191, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .a5-tab {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .a5-tab-arrow {
+            display: inline-block;
+            margin-left: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .a5-tab.open .a5-tab-arrow {
+            transform: rotate(180deg);
+        }
+
+        .a5-tab-list {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px;
+            list-style: none;
+            background: rgba(30, 75, 115, 0.35);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 14px;
+        }
+
+        .a5-tab.open .a5-tab-list {
+            display: flex;
+        }
+
+        .a5-tab-list a {
+            display: block;
+            padding: 9px 14px;
+            color: #c5d5e4;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+            border-radius: 0 8px 8px 0;
+            transition: 0.25s ease;
+        }
+
+        .a5-tab-list a:hover {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.6);
+        }
+
+        .a5-tab-list a.current {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.7);
+            border-left-color: #7fe0a8;
+            pointer-events: none;
+        }
+
+        .a5-tab-list a:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        /* ===== Cards ===== */
+        .a5-card {
+            padding: 38px;
+            background: rgba(5, 25, 48, 0.88);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .a5-card h2 {
+            color: #a9d9ff;
+            font-size: 26px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .a5-card p {
+            color: #d0dce8;
+            line-height: 1.8;
+        }
+
+        /* Title card */
+        .a5-hero {
+            padding: 55px 40px;
+            border-left: 5px solid #7fe0a8;
+        }
+
+        .a5-hero .a5-kicker {
+            color: #7fe0a8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .a5-hero h1 {
+            color: #ffffff;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .a5-hero p {
+            max-width: 650px;
+            font-size: 17px;
+        }
+
+        .a5-chapter-label {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: #7fe0a8;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Conclusion */
+        .a5-conclusion {
+            background: rgba(20, 65, 105, 0.5);
+            border-left: 5px solid #7fe0a8;
+        }
+
+        /* ===== Fact boxes ===== */
+        .a5-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 26px;
+            list-style: none;
+        }
+
+        .a5-points li {
+            padding: 16px 18px;
+            background: rgba(30, 75, 115, 0.35);
+            border-left: 3px solid #7fe0a8;
+            border-radius: 0 10px 10px 0;
+            color: #d0dce8;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .a5-points strong {
+            display: block;
+            color: #a9d9ff;
+            margin-bottom: 2px;
+        }
+
+        /* ===== Image slider ===== */
+        .a5-slider {
+            position: relative;
+            margin-top: 26px;
+        }
+
+        .a5-viewport {
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            background: rgba(3, 15, 30, 0.8);
+            touch-action: pan-y;
+        }
+
+        .a5-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .a5-slide {
+            position: relative;
+            flex: 0 0 100%;
+            margin: 0;
+        }
+
+        .a5-slide img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: rgba(30, 75, 115, 0.35);
+        }
+
+        .a5-slide.missing img {
+            visibility: hidden;
+        }
+
+        .a5-slide.missing::before {
+            content: attr(data-file);
+            position: absolute;
+            inset: 0 0 auto 0;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #91b9d8;
+            font-size: 15px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(30, 75, 115, 0.35);
+        }
+
+        .a5-slide figcaption {
+            padding: 14px 20px 16px;
+            color: #c5d5e4;
+            font-size: 15px;
+            line-height: 1.5;
+            background: rgba(3, 15, 30, 0.9);
+        }
+
+        .a5-slide figcaption b {
+            color: #a9d9ff;
+        }
+
+        .a5-arrow {
+            position: absolute;
+            top: calc(50% - 40px);
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(185, 227, 255, 0.92);
+            color: #071b33;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .a5-arrow:hover {
+            background: #ffffff;
+        }
+
+        .a5-arrow:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .a5-arrow.prev {
+            left: 14px;
+        }
+
+        .a5-arrow.next {
+            right: 14px;
+        }
+
+        .a5-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .a5-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .a5-dot {
+            width: 12px;
+            height: 12px;
+            padding: 0;
+            background: rgba(173, 216, 255, 0.3);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .a5-dot.on {
+            width: 30px;
+            border-radius: 8px;
+            background: #7fe0a8;
+        }
+
+        .a5-dot:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .a5-count {
+            color: #91b9d8;
+            font-size: 14px;
+        }
+
+        /* ===== Footer ===== */
+        .a5-footer {
+            padding: 10px 20px 30px;
+            background: transparent;
+            color: #9bb5ca;
+            font-size: 13px;
+            letter-spacing: 0;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 960px) {
+            .a5-layout {
+                grid-template-columns: 1fr;
+                padding: 25px 18px;
+            }
+
+            .a5-side {
+                position: static;
+                gap: 18px;
+            }
+
+            .a5-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .a5-menu a {
+                border-left: none;
+                border-radius: 20px;
+                padding: 7px 14px;
+                background: rgba(30, 75, 115, 0.35);
+            }
+
+            .a5-menu a.active {
+                background: rgba(30, 75, 115, 0.7);
+            }
+
+            .a5-pager {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .a5-pager .a5-btn.home {
+                flex: 1;
+            }
+
+            .a5-pager .a5-tab {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .a5-card {
+                padding: 25px 20px;
+            }
+
+            .a5-hero {
+                padding: 35px 22px;
+            }
+
+            .a5-arrow {
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .a5-pager {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .a5-track,
+            .a5-tab-arrow {
+                transition: none;
+            }
+        }
+
+        /* ===== Laboratory manual download ===== */
+        .a5-manual-file {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 24px;
+            padding: 20px;
+            background: rgba(30, 75, 115, 0.35);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 12px;
+        }
+
+        .a5-manual-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 52px;
+            width: 52px;
+            height: 52px;
+            background: rgba(127, 224, 168, 0.15);
+            border-radius: 10px;
+            font-size: 27px;
+        }
+
+        .a5-manual-info {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .a5-manual-info strong {
+            color: #a9d9ff;
+            font-size: 16px;
+        }
+
+        .a5-manual-info span {
+            color: #91b9d8;
+            font-size: 13px;
+        }
+
+        .a5-download {
+            display: inline-block;
+            padding: 11px 18px;
+            background: linear-gradient(135deg, #b9e3ff, #75bfff);
+            color: #071b33;
+            border-radius: 22px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+        .a5-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(117, 191, 255, 0.25);
+        }
+
+        .a5-download:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 560px) {
+            .a5-manual-file {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .a5-manual-info {
+                flex-basis: calc(100% - 75px);
+            }
+
+            .a5-download {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="a5-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="a5-side">
+            <div>
+                <h2 class="a5-side-title">Activity 5</h2>
+                <p class="a5-side-sub">Hydroponic Project for DepEd Nueva Ecija</p>
+            </div>
+
+            <ul class="a5-menu">
+                <li><a href="#intro" class="active">Introduction</a></li>
+                <li><a href="#about">About the Project</a></li>
+                <li><a href="#output">Project Output</a></li>
+                <li><a href="#event">Event Photos</a></li>
+                <li><a href="#manual">Laboratory Manual</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+            <div class="a5-pager">
+                <a href="about.html" class="a5-btn home">&#8962; Home</a>
+
+                <div class="a5-tab" id="a5Tab">
+                    <button type="button" class="a5-btn" id="a5TabBtn"
+                            aria-expanded="false" aria-controls="a5TabList">
+                        Activities <span class="a5-tab-arrow" aria-hidden="true">&#9662;</span>
+                    </button>
+
+                    <ul class="a5-tab-list" id="a5TabList">
+                        <li><a href="activity1.html">Activity 1</a></li>
+                        <li><a href="activity2.html">Activity 2</a></li>
+                        <li><a href="activity3.html">Activity 3</a></li>
+                        <li><a href="activity4.html">Activity 4</a></li>
+                        <li><a href="activity5.html" class="current">Activity 5</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="a5-main">
+
+            <!-- TITLE -->
+            <header class="a5-card a5-hero">
+                <p class="a5-kicker">Activity 5</p>
+                <h1>Hydroponic Prototype for DepEd Nueva Ecija</h1>
+                <p>A prototype built by the IMCED interns in response to the DepEd Nueva Ecija request for technical assistance.</p>
+            </header>
+
+            <!-- INTRODUCTION -->
+            <section class="a5-card" id="intro">
+                <h2>Introduction</h2>
+                <p>DepEd Nueva Ecija requested assistance in the development of a 
+                    hydroponic system, and the interns of the Information Management 
+                    and Computer Engineering Department (IMCED) took on the 
+                    responsibility of designing and building a functional prototype. 
+                    Alongside the development of the system, the interns 
+                    also prepared a comprehensive laboratory manual containing 
+                    the step-by-step procedures for assembling and implementing 
+                    the hydroponic system, as well as a detailed list of the required 
+                    materials, components, and equipment. The manual was developed to 
+                    serve as a practical guide, allowing users to understand the 
+                    construction process and replicate the system more efficiently. 
+                    This documentation presents the completed prototype, the laboratory 
+                    manual, and photographs taken during the event where the developed 
+                    system was formally presented.</p>
+            </section>
+
+            <!-- ABOUT -->
+            <section class="a5-card" id="about">
+                
+                <h2>About the Project</h2>
+                <p>Hydroponics grows plants in a nutrient-rich water solution instead of soil.
+                    It uses less space and water, which makes it a practical way to bring
+                    hands-on agriculture and technology into schools.</p>
+
+                <ul class="a5-points">
+                    <li><strong>Requested by</strong>DepEd Nueva Ecija</li>
+                    <li><strong>Built by</strong>Interns of the Information Management and Computer Engineering Department (IMCED)</li>
+                    <li><strong>Deliverable</strong>A working hydroponic prototype</li>
+                    <li><strong>Purpose</strong>Support school-based, technology-driven farming</li>
+                </ul>
+            </section>
+
+            <!-- OUTPUT SLIDER -->
+            <section class="a5-card" id="output">
+               
+                <h2>Project Output</h2>
+                <p>These photos show the finished prototype built by the interns.</p>
+
+                <div class="a5-slider" data-slider aria-roledescription="carousel" aria-label="Project output photos">
+                    <div class="a5-viewport">
+                        <div class="a5-track">
+                            <figure class="a5-slide" data-file="images/ch5-output-1.jpg">
+                                <img src="images/ch5-1.jpg" alt="Finished hydroponic prototype built by the IMCED interns">
+                                <figcaption><b>Output 1.</b> LCD Display with sensor readings.</figcaption>
+                            </figure>
+
+                            <figure class="a5-slide" data-file="images/ch5-output-2.jpg">
+                                <img src="images/ch5-2.jpg" alt="Close-up of the hydroponic system structure and plants" loading="lazy">
+                                <figcaption><b>Output 2.</b> Breadboard connections.</figcaption>
+                            </figure>
+
+                            <figure class="a5-slide" data-file="images/ch5-output-3.jpg">
+                                <img src="images/ch5-3.jpg" alt="Components and setup of the hydroponic prototype" loading="lazy">
+                                <figcaption><b>Output 3.</b> Webserver for monitoring humidity levels and Temperature.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <button type="button" class="a5-arrow prev" aria-label="Previous photo">&#10094;</button>
+                    <button type="button" class="a5-arrow next" aria-label="Next photo">&#10095;</button>
+
+                    <div class="a5-controls">
+                        <div class="a5-dots"></div>
+                        <span class="a5-count" aria-live="polite"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EVENT SLIDER -->
+            <section class="a5-card" id="event">
+            
+                <h2>Event Photos</h2>
+                <p>Moments from the event where the prototype was presented and turned over.</p>
+
+                <div class="a5-slider" data-slider aria-roledescription="carousel" aria-label="Event photos">
+                    <div class="a5-viewport">
+                        <div class="a5-track">
+                            <figure class="a5-slide" data-file="images/ch5-event-1.jpg">
+                                <img src="images/ch5-4.jpg" alt="IMCED interns and DepEd Nueva Ecija representatives at the event">
+                                <figcaption><b>Event 1.</b> Engr.Monilar our head department presenting the prototype.</figcaption>
+                            </figure>
+
+                            <figure class="a5-slide" data-file="images/ch5-event-2.jpg">
+                                <img src="images/ch5-5.jpg" alt="Presentation of the hydroponic prototype during the event" loading="lazy">
+                                <figcaption><b>Event 2.</b> Understanding of the laboratory manual.</figcaption>
+                            </figure>
+
+                            <figure class="a5-slide" data-file="images/ch5-event-3.jpg">
+                                <img src="images/ch5-6.jpg" alt="Group photo of the participants at the event" loading="lazy">
+                                <figcaption><b>Event 3.</b> Group photo with the participants.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <button type="button" class="a5-arrow prev" aria-label="Previous photo">&#10094;</button>
+                    <button type="button" class="a5-arrow next" aria-label="Next photo">&#10095;</button>
+
+                    <div class="a5-controls">
+                        <div class="a5-dots"></div>
+                        <span class="a5-count" aria-live="polite"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LABORATORY MANUAL -->
+            <section class="a5-card" id="manual">
+                <h2>Laboratory Manual</h2>
+
+                <p>
+                    This section contains the laboratory manual for the hydroponic
+                    project. Download the document below to view the step-by-step
+                    procedures, instructions, and other relevant information.
+                </p>
+
+                <div class="a5-manual-file">
+                    <div class="a5-manual-icon" aria-hidden="true">&#128196;</div>
+
+                    <div class="a5-manual-info">
+                        <strong>Hydroponic Laboratory Manual</strong>
+                        <span>Microsoft Word Document (.docx)</span>
+                    </div>
+
+                    <a href="laboratory-manual.docx"
+                       class="a5-download"
+                       download>
+                        &#11015; Download Manual
+                    </a>
+                </div>
+            </section>
+
+            <!-- CONCLUSION -->
+            <section class="a5-card a5-conclusion" id="conclusion">
+                <h2>Conclusion</h2>
+                <p>The hydroponic prototype shows how the IMCED interns applied their
+                    technical skills to a real request from the community. The project
+                    gave DepEd Nueva Ecija a working model to learn from, and gave the
+                    interns practical experience in designing, building, and presenting
+                    a complete system.</p>
+            </section>
+
+            <footer class="a5-footer">
+                &copy; 2026 Your Name. All rights reserved.
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // ===== Activities tab (open / close) =====
+        const tab = document.getElementById("a5Tab");
+        const tabBtn = document.getElementById("a5TabBtn");
+
+        function setTab(open) {
+            tab.classList.toggle("open", open);
+            tabBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+
+        tabBtn.addEventListener("click", function () {
+            setTab(!tab.classList.contains("open"));
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!tab.contains(e.target)) setTab(false);
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                setTab(false);
+                tabBtn.focus();
+            }
+        });
+
+        // ===== Highlight the current section in the sidebar menu =====
+        const menuLinks = document.querySelectorAll(".a5-menu a");
+
+        const sections = Array.from(menuLinks).map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+        });
+
+        function updateMenu() {
+            let current = 0;
+
+            sections.forEach(function (section, i) {
+                if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+                    current = i;
+                }
+            });
+
+            menuLinks.forEach(function (link, i) {
+                link.classList.toggle("active", i === current);
+            });
+        }
+
+        window.addEventListener("scroll", updateMenu, { passive: true });
+        updateMenu();
+
+        // ===== Image sliders =====
+        document.querySelectorAll("[data-slider]").forEach(function (slider) {
+            const track = slider.querySelector(".a5-track");
+            const slides = slider.querySelectorAll(".a5-slide");
+            const dotsBox = slider.querySelector(".a5-dots");
+            const count = slider.querySelector(".a5-count");
+            const total = slides.length;
+            let index = 0;
+
+            // Show a placeholder label if an image file is missing
+            slides.forEach(function (slide) {
+                const img = slide.querySelector("img");
+
+                img.addEventListener("error", function () {
+                    slide.classList.add("missing");
+                });
+            });
+
+            // Build the dots
+            const dots = Array.from(slides).map(function (_, i) {
+                const dot = document.createElement("button");
+
+                dot.type = "button";
+                dot.className = "a5-dot";
+                dot.setAttribute("aria-label", "Go to photo " + (i + 1));
+                dot.addEventListener("click", function () {
+                    go(i);
+                });
+
+                dotsBox.appendChild(dot);
+                return dot;
+            });
+
+            function go(i) {
+                index = (i + total) % total;
+
+                track.style.transform = "translateX(" + (-index * 100) + "%)";
+
+                dots.forEach(function (d, n) {
+                    d.classList.toggle("on", n === index);
+                });
+
+                slides.forEach(function (s, n) {
+                    s.setAttribute("aria-hidden", n === index ? "false" : "true");
+                });
+
+                count.textContent = "Photo " + (index + 1) + " of " + total;
+            }
+
+            slider.querySelector(".prev").addEventListener("click", function () {
+                go(index - 1);
+            });
+
+            slider.querySelector(".next").addEventListener("click", function () {
+                go(index + 1);
+            });
+
+            // Arrow keys when the slider has focus
+            slider.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowLeft") go(index - 1);
+                if (e.key === "ArrowRight") go(index + 1);
+            });
+
+            // Swipe on touch screens
+            let startX = null;
+
+            slider.addEventListener("touchstart", function (e) {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+
+            slider.addEventListener("touchend", function (e) {
+                if (startX === null) return;
+
+                const diff = e.changedTouches[0].clientX - startX;
+
+                if (Math.abs(diff) > 40) {
+                    go(diff < 0 ? index + 1 : index - 1);
+                }
+
+                startX = null;
+            }, { passive: true });
+
+            go(0);
+        });
+    </script>
+
+</body>
+</html>

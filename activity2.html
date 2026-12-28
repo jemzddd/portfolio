@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 2 - Documentary</title>
+
+  
+    <link rel="stylesheet" href="style.css">
+    
+
+    <style>
+        /* ===== Layout ===== */
+        .act-layout {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 30px;
+            align-items: start;
+
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 25px;
+        }
+
+        .act-main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-width: 0;
+        }
+
+        /* ===== Sidebar ===== */
+        .act-side {
+            position: sticky;
+            top: 30px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding: 25px;
+
+            background: rgba(5, 25, 48, 0.9);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .act-side-title {
+            color: #a9d9ff;
+            font-size: 22px;
+            line-height: 1.3;
+        }
+
+        .act-side-sub {
+            color: #91b9d8;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* Home button */
+        .act-btn {
+            display: block;
+            padding: 11px 20px;
+
+            background: linear-gradient(135deg, #b9e3ff, #75bfff);
+            color: #071b33;
+
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+
+            transition: 0.3s ease;
+        }
+
+        .act-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(117, 191, 255, 0.3);
+        }
+
+        /* Section menu */
+        .act-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .act-menu a {
+            display: block;
+            padding: 9px 14px;
+
+            color: #c5d5e4;
+            font-size: 15px;
+            border-left: 3px solid transparent;
+            border-radius: 0 8px 8px 0;
+
+            transition: 0.25s ease;
+        }
+
+        .act-menu a:hover {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.35);
+        }
+
+        .act-menu a.active {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.5);
+            border-left-color: #80caff;
+        }
+
+        /* Activity tabs */
+        .act-tabs-box {
+            padding-top: 20px;
+            border-top: 1px solid rgba(173, 216, 255, 0.25);
+        }
+
+        .act-tabs-label {
+            color: #91b9d8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .act-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            list-style: none;
+        }
+
+        .act-tabs a {
+            display: block;
+            padding: 10px 0;
+
+            text-align: center;
+            font-weight: bold;
+            color: #c5e6ff;
+
+            background: rgba(30, 75, 115, 0.35);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 10px;
+
+            transition: 0.25s ease;
+        }
+
+        .act-tabs a:hover {
+            color: #ffffff;
+            border-color: #8ecfff;
+            transform: translateY(-2px);
+        }
+
+        .act-tabs a.current {
+            background: linear-gradient(135deg, #b9e3ff, #75bfff);
+            color: #071b33;
+            border-color: transparent;
+            pointer-events: none;
+        }
+
+        .act-tabs a:focus-visible,
+        .act-btn:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        /* ===== Cards ===== */
+        .act-card {
+            padding: 38px;
+
+            background: rgba(5, 25, 48, 0.88);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .act-card h2 {
+            color: #a9d9ff;
+            font-size: 26px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .act-card p {
+            color: #d0dce8;
+            line-height: 1.8;
+        }
+
+        .act-card p + p {
+            margin-top: 16px;
+        }
+
+        /* Title card */
+        .act-hero {
+            padding: 55px 40px;
+            border-left: 5px solid #80caff;
+        }
+
+        .act-hero .act-kicker {
+            color: #8ecfff;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .act-hero h1 {
+            color: #ffffff;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .act-hero p {
+            max-width: 650px;
+            font-size: 17px;
+        }
+
+        /* Conclusion */
+        .act-conclusion {
+            background: rgba(20, 65, 105, 0.5);
+            border-left: 5px solid #80caff;
+        }
+
+        
+        .act-chapter-label {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: #80caff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .act-split {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .act-split.reverse .act-slider { order: 2; }
+
+        /* ===== Slider ===== */
+        .act-slider {
+            position: relative;
+            overflow: hidden;
+
+            border-radius: 12px;
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            background: rgba(3, 15, 30, 0.8);
+        }
+
+        .act-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .act-slide {
+            min-width: 100%;
+            margin: 0;
+        }
+
+        .act-slide img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .act-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+
+            background: rgba(185, 227, 255, 0.92);
+            color: #071b33;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1;
+
+            transition: 0.3s ease;
+        }
+
+        .act-arrow:hover {
+            background: #ffffff;
+            box-shadow: 0 5px 20px rgba(117, 191, 255, 0.35);
+        }
+
+        .act-arrow:focus-visible,
+        .act-dot:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .act-arrow.prev { left: 12px; }
+        .act-arrow.next { right: 12px; }
+
+        .act-dots {
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .act-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .act-dot.active {
+            background: #80caff;
+            transform: scale(1.25);
+        }
+
+        /* ===== Video ===== */
+        .act-video {
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            background: rgba(3, 15, 30, 0.9);
+            margin: 0 0 20px;
+        }
+
+        .act-video video,
+        .act-video iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            background: #030f1e;
+            border: none;
+        }
+
+        .act-video figcaption {
+            padding: 12px 18px;
+            color: #9bb5ca;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        /* ===== Footer ===== */
+        .act-footer {
+            padding: 10px 20px 30px;
+            background: transparent;
+            color: #9bb5ca;
+            font-size: 13px;
+            letter-spacing: 0;
+        }
+
+        
+        @media (max-width: 960px) {
+            .act-layout {
+                grid-template-columns: 1fr;
+                padding: 25px 18px;
+            }
+
+            .act-side {
+                position: static;
+                gap: 18px;
+            }
+
+            .act-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .act-menu a {
+                border-left: none;
+                border-radius: 20px;
+                padding: 7px 14px;
+                background: rgba(30, 75, 115, 0.35);
+            }
+
+            .act-menu a.active {
+                background: rgba(30, 75, 115, 0.7);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .act-split {
+                grid-template-columns: 1fr;
+            }
+
+            .act-split.reverse .act-slider { order: 0; }
+
+            .act-card { padding: 25px 20px; }
+            .act-hero { padding: 35px 22px; }
+            .act-slide img { height: 260px; }
+        }
+
+        @media (max-width: 480px) {
+            .act-slide img { height: 220px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .act-slides { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="act-layout">
+
+        
+        <aside class="act-side">
+
+            
+            <a href="index.html" class="act-btn">&#8962; Home</a>
+
+            <div>
+                <h2 class="act-side-title">Activity 2</h2>
+                <p class="act-side-sub">Documentary</p>
+            </div>
+
+         
+            <ul class="act-menu">
+                <li><a href="#intro" class="active">Introduction</a></li>
+                <li><a href="#chapter-1">Chapter 1</a></li>
+                <li><a href="#chapter-2">Chapter 2</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+                <li><a href="#output">Output video</a></li>
+            </ul>
+
+            
+            <nav class="act-tabs-box" aria-label="Choose an activity">
+                <p class="act-tabs-label">Choose activity</p>
+                <ul class="act-tabs">
+                    <li><a href="activity1.html">1</a></li>
+                    <li><a href="activity2.html" class="current" aria-current="page">2</a></li>
+                    <li><a href="activity3.html">3</a></li>
+                    <li><a href="activity4.html">4</a></li>
+                    <li><a href="activity5.html">5</a></li>
+                </ul>
+            </nav>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="act-main">
+
+            <!-- TITLE -->
+            <header class="act-card act-hero">
+                <p class="act-kicker">Documentary</p>
+                <h1>Earthquake Alert Detection</h1>
+                <p>A seminar for the Senior High School students of St.Benilde De-Lasalle for their proposal project</p>
+            </header>
+
+            <!-- INTRODUCTION -->
+            <section class="act-card" id="intro">
+                <h2>Introduction</h2>
+                <p>This documentation presents the training seminar conducted for
+                    the Senior High School students of St. Benilde College of De La Salle,
+                    which focused on providing guidance and technical knowledge in developing their proposed
+                    thesis projects. The activity aimed to help students gain a better understanding of their
+                    respective project concepts, particularly in identifying the necessary materials, equipment,
+                    and components required for their proposed systems.</p>
+
+                <p>During the seminar, the students were guided through the different aspects of their proposed projects,
+                    including the functions and purposes of each component, the materials needed for development,
+                    and how these materials contribute to the overall operation of their proposed systems.
+                    The training also provided an opportunity for students to clarify technical concerns,
+                    understand the practical applications of their project ideas, and become more familiar
+                    with the resources needed to turn their proposals into functional outputs.</p>
+
+                <p>Overall, the seminar served as a learning and knowledge-sharing activity designed to strengthen the students' technical understanding and prepare them for the succeeding stages of their thesis development.
+                    Through the guidance and discussions provided during the training, the students gained valuable insights that could help them improve their project proposals and make informed decisions regarding their system design and implementation</p>
+            </section>
+
+            <!-- CHAPTER 1 -->
+            <section class="act-card" id="chapter-1">
+                <span class="act-chapter-label">Chapter 1</span>
+                <h2>Introduction to Hardware Components and Their Practical Applications</h2>
+
+                <div class="act-split">
+                    <div class="act-slider">
+                        <div class="act-slides">
+                            <figure class="act-slide">
+                                <img src="images/ch1-1.jpg" alt="Description of photo 1">
+                            </figure>
+                            <figure class="act-slide">
+                                <img src="images/ch1-2.jpg" alt="Description of photo 2">
+                            </figure>
+                            <figure class="act-slide">
+                                <img src="images/ch1-3.jpg" alt="Description of photo 3">
+                            </figure>
+                        </div>
+
+                        <button class="act-arrow prev" aria-label="Previous image">&#10094;</button>
+                        <button class="act-arrow next" aria-label="Next image">&#10095;</button>
+                        <div class="act-dots"></div>
+                    </div>
+
+                    <p>The objectives of this chapter are to provide students with a comprehensive
+                        understanding of breadboard wiring and soldering procedures, and to enable
+                        them to apply this knowledge in practical scenarios.</p>
+                </div>
+            </section>
+
+            
+            <section class="act-card" id="chapter-2">
+                <span class="act-chapter-label">Chapter 2</span>
+                <h2>Technical Demonstration of Breadboard Wiring and Soldering Procedures</h2>
+
+                <div class="act-split reverse">
+                    <div class="act-slider">
+                        <div class="act-slides">
+                            <figure class="act-slide">
+                                <img src="images/ch2-1.jpg" alt="Description of photo 4">
+                            </figure>
+                            <figure class="act-slide">
+                                <img src="images/ch2-2.jpg" alt="Description of photo 5">
+                            </figure>
+                            <figure class="act-slide">
+                                <img src="images/ch2-3.jpg" alt="Description of photo 6">
+                            </figure>
+                        </div>
+
+                        <button class="act-arrow prev" aria-label="Previous image">&#10094;</button>
+                        <button class="act-arrow next" aria-label="Next image">&#10095;</button>
+                        <div class="act-dots"></div>
+                    </div>
+
+                    <p>The objectives of this chapter are to train them to perform breadboard wiring
+                        and soldering procedures effectively.</p>
+                </div>
+            </section>
+
+            <!-- CONCLUSION -->
+            <section class="act-card act-conclusion" id="conclusion">
+                <h2>Conclusion</h2>
+                <p>The training seminar conducted for the Senior High School students of St.
+                    Benilde College of De La Salle successfully provided an opportunity to
+                    develop their technical knowledge and practical skills in preparing and
+                    implementing their proposed thesis projects. Through the discussions and
+                    demonstrations, the students gained a better understanding of the selected
+                    electronic components, including their functions, operating principles,
+                    and importance in the development of their respective projects.</p>
+
+                <p>Furthermore, the hands-on activities allowed the students to apply their newly acquired
+                    knowledge through proper breadboard connections, circuit assembly, and basic soldering
+                    techniques. These activities helped familiarize them with the actual process of integrating
+                    electronic components and establishing functional circuit connections.</p>
+
+                <p>Overall, the seminar served as a valuable learning experience that bridged the gap between theoretical understanding and practical application. It equipped the students with essential technical knowledge, foundational electronics skills, and greater confidence in developing their proposed projects. The activity also emphasized the importance of proper component selection, circuit configuration, and hands-on experimentation in achieving successful project development..</p>
+            </section>
+
+            <!-- VIDEO -->
+            <section class="act-card" id="output">
+                <h2>Earthquake Detection</h2>
+
+                <figure class="act-video">
+                    <video controls preload="metadata">
+                        <source src="Earthquake Detection.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <figcaption>The LoRaWAN are communicating successfully.</figcaption>
+                </figure>
+
+                <p>Complete Output.</p>
+            </section>
+
+            <footer class="act-footer">
+                &copy; 2026 Your Name. All rights reserved.
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+       
+        document.querySelectorAll(".act-slider").forEach(function (slider) {
+            const track = slider.querySelector(".act-slides");
+            const slides = slider.querySelectorAll(".act-slide");
+            const prevBtn = slider.querySelector(".prev");
+            const nextBtn = slider.querySelector(".next");
+            const dotsBox = slider.querySelector(".act-dots");
+            let index = 0;
+            let startX = 0;
+
+            slides.forEach(function (_, i) {
+                const dot = document.createElement("button");
+                dot.className = "act-dot";
+                dot.setAttribute("aria-label", "Go to image " + (i + 1));
+                dot.addEventListener("click", function () { goTo(i); });
+                dotsBox.appendChild(dot);
+            });
+            const dots = dotsBox.querySelectorAll(".act-dot");
+
+            function goTo(i) {
+                index = (i + slides.length) % slides.length;
+                track.style.transform = "translateX(-" + index * 100 + "%)";
+                dots.forEach(function (d, n) {
+                    d.classList.toggle("active", n === index);
+                });
+            }
+
+            prevBtn.addEventListener("click", function () { goTo(index - 1); });
+            nextBtn.addEventListener("click", function () { goTo(index + 1); });
+
+            slider.setAttribute("tabindex", "0");
+            slider.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowLeft") goTo(index - 1);
+                if (e.key === "ArrowRight") goTo(index + 1);
+            });
+
+            slider.addEventListener("touchstart", function (e) {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+            slider.addEventListener("touchend", function (e) {
+                const diff = e.changedTouches[0].clientX - startX;
+                if (Math.abs(diff) > 50) goTo(diff > 0 ? index - 1 : index + 1);
+            });
+
+            goTo(0);
+        });
+
+        
+        const menuLinks = document.querySelectorAll(".act-menu a");
+        const sections = Array.from(menuLinks).map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+        });
+
+        function updateMenu() {
+            let current = 0;
+            sections.forEach(function (section, i) {
+                if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+                    current = i;
+                }
+            });
+            menuLinks.forEach(function (link, i) {
+                link.classList.toggle("active", i === current);
+            });
+        }
+
+        window.addEventListener("scroll", updateMenu, { passive: true });
+        updateMenu();
+    </script>
+
+</body>
+</html>

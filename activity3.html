@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 3 - Microprocessors and Microcontrollers</title>
+
+    <!-- Keeps your background image and base styles -->
+    <link rel="stylesheet" href="style.css">
+    
+
+    <style>
+        /* ===== Layout ===== */
+        .a3-layout {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 30px;
+            align-items: start;
+
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 25px;
+        }
+
+        .a3-main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-width: 0;
+        }
+
+        /* ===== Sidebar ===== */
+        .a3-side {
+            position: sticky;
+            top: 30px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding: 25px;
+
+            background: rgba(5, 25, 48, 0.9);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .a3-side-title {
+            color: #a9d9ff;
+            font-size: 22px;
+            line-height: 1.3;
+        }
+
+        .a3-side-sub {
+            color: #91b9d8;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* ===== Home button ===== */
+        .a3-home {
+            display: block;
+            padding: 11px 20px;
+
+            color: #a9d9ff;
+            border: 1px solid rgba(173, 216, 255, 0.5);
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+
+            transition: 0.3s ease;
+        }
+
+        .a3-home:hover {
+            color: #071b33;
+            background: #b9e3ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(117, 191, 255, 0.3);
+        }
+
+        /* ===== Activity tabs ===== */
+        .a3-tabs-label {
+            color: #91b9d8;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .a3-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+            gap: 8px;
+            list-style: none;
+        }
+
+        .a3-tab {
+            display: block;
+            padding: 9px 0;
+
+            color: #c5d5e4;
+            background: rgba(30, 75, 115, 0.35);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+
+            transition: 0.25s ease;
+        }
+
+        .a3-tab:hover {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.7);
+            border-color: #80caff;
+            transform: translateY(-2px);
+        }
+
+        .a3-tab.active {
+            background: linear-gradient(135deg, #b9e3ff, #75bfff);
+            color: #071b33;
+            border-color: transparent;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .a3-tab:focus-visible,
+        .a3-home:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        /* ===== Section menu ===== */
+        .a3-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .a3-menu a {
+            display: block;
+            padding: 9px 14px;
+
+            color: #c5d5e4;
+            font-size: 15px;
+            border-left: 3px solid transparent;
+            border-radius: 0 8px 8px 0;
+
+            transition: 0.25s ease;
+        }
+
+        .a3-menu a:hover {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.35);
+        }
+
+        .a3-menu a.active {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.5);
+            border-left-color: #80caff;
+        }
+
+        .a3-pager {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(173, 216, 255, 0.25);
+        }
+
+        .a3-btn {
+            display: block;
+            padding: 11px 20px;
+
+            background: linear-gradient(135deg, #b9e3ff, #75bfff);
+            color: #071b33;
+
+            border-radius: 25px;
+            font-weight: bold;
+            text-align: center;
+
+            transition: 0.3s ease;
+        }
+
+        .a3-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(117, 191, 255, 0.3);
+        }
+
+        .a3-btn.disabled {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        /* ===== Cards ===== */
+        .a3-card {
+            padding: 38px;
+
+            background: rgba(5, 25, 48, 0.88);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .a3-card h2 {
+            color: #a9d9ff;
+            font-size: 26px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .a3-card p {
+            color: #d0dce8;
+            line-height: 1.8;
+        }
+
+        .a3-card p + p {
+            margin-top: 18px;
+        }
+
+        /* Title card */
+        .a3-hero {
+            padding: 55px 40px;
+            border-left: 5px solid #80caff;
+        }
+
+        .a3-hero .a3-kicker {
+            color: #8ecfff;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .a3-hero h1 {
+            color: #ffffff;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .a3-hero p {
+            max-width: 650px;
+            font-size: 17px;
+        }
+
+        /* Conclusion */
+        .a3-conclusion {
+            background: rgba(20, 65, 105, 0.5);
+            border-left: 5px solid #80caff;
+        }
+
+        /* ===== Chapter: text + slider side by side ===== */
+        .a3-chapter-label {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: #80caff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .a3-split {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .a3-split.reverse .a3-slider { order: 2; }
+
+        /* ===== Slider ===== */
+        .a3-slider {
+            position: relative;
+            overflow: hidden;
+
+            border-radius: 12px;
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            background: rgba(3, 15, 30, 0.8);
+        }
+
+        .a3-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .a3-slide {
+            min-width: 100%;
+            margin: 0;
+        }
+
+        .a3-slide img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .a3-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+
+            background: rgba(185, 227, 255, 0.92);
+            color: #071b33;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1;
+
+            transition: 0.3s ease;
+        }
+
+        .a3-arrow:hover {
+            background: #ffffff;
+            box-shadow: 0 5px 20px rgba(117, 191, 255, 0.35);
+        }
+
+        .a3-arrow:focus-visible,
+        .a3-dot:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .a3-arrow.prev { left: 12px; }
+        .a3-arrow.next { right: 12px; }
+
+        .a3-dots {
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .a3-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .a3-dot.active {
+            background: #80caff;
+            transform: scale(1.25);
+        }
+
+        /* ===== Footer ===== */
+        .a3-footer {
+            padding: 10px 20px 30px;
+            background: transparent;
+            color: #9bb5ca;
+            font-size: 13px;
+            letter-spacing: 0;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 960px) {
+            .a3-layout {
+                grid-template-columns: 1fr;
+                padding: 25px 18px;
+            }
+
+            .a3-side {
+                position: static;
+                gap: 18px;
+            }
+
+            .a3-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .a3-menu a {
+                border-left: none;
+                border-radius: 20px;
+                padding: 7px 14px;
+                background: rgba(30, 75, 115, 0.35);
+            }
+
+            .a3-menu a.active {
+                background: rgba(30, 75, 115, 0.7);
+            }
+
+            .a3-pager {
+                flex-direction: row;
+            }
+
+            .a3-pager .a3-btn { flex: 1; }
+        }
+
+        @media (max-width: 760px) {
+            .a3-split {
+                grid-template-columns: 1fr;
+            }
+
+            .a3-split.reverse .a3-slider { order: 0; }
+
+            .a3-card { padding: 25px 20px; }
+            .a3-hero { padding: 35px 22px; }
+            .a3-slide img { height: 260px; }
+        }
+
+        @media (max-width: 480px) {
+            .a3-pager { flex-direction: column; }
+            .a3-slide img { height: 220px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .a3-slides { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="a3-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="a3-side">
+
+            <!-- HOME BUTTON -->
+            <a href="index.html" class="a3-home">&#8962; Home</a>
+
+            <div>
+                <h2 class="a3-side-title">Activity 3</h2>
+                <p class="a3-side-sub">Microprocessors and Microcontrollers</p>
+            </div>
+
+            <!-- ACTIVITY TABS (choose any activity) -->
+            <nav aria-label="Activities">
+                <p class="a3-tabs-label">Choose an activity</p>
+                <ul class="a3-tabs">
+                    <li><a href="activity1.html" class="a3-tab">1</a></li>
+                    <li><a href="activity2.html" class="a3-tab">2</a></li>
+                    <li><a href="activity3.html" class="a3-tab active" aria-current="page">3</a></li>
+                    <li><a href="activity4.html" class="a3-tab">4</a></li>
+                    <li><a href="activity5.html" class="a3-tab">5</a></li>
+                </ul>
+            </nav>
+
+            <!-- SECTION MENU -->
+            <ul class="a3-menu">
+                <li><a href="#intro" class="active">Introduction</a></li>
+                <li><a href="#chapter-1">Documentation</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+            <div class="a3-pager">
+                <a href="activity2.html" class="a3-btn">&larr; Previous Activity</a>
+                <a href="activity4.html" class="a3-btn">Next Activity &rarr;</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="a3-main">
+
+            <!-- TITLE -->
+            <header class="a3-card a3-hero">
+                <p class="a3-kicker">Activity 3</p>
+                <h1>Introduction to Microprocessors and Microcontrollers</h1>
+            </header>
+
+            <!-- INTRODUCTION -->
+            <section class="a3-card" id="intro">
+                <h2>Introduction</h2>
+                <p>The next phase of the training focused on introducing the students to the fundamental concepts, functions, and applications of microprocessors and microcontrollers in electronic systems and project development. This session aimed to broaden their understanding of how these technologies serve as the core processing units responsible for executing instructions, managing operations, and controlling various electronic components.</p>
+
+                <p>During the discussion, the students were introduced to the differences between microprocessors and microcontrollers, their respective functions, and their practical applications in modern electronic devices and automated systems. The session also highlighted how microcontrollers can interact with different input and output components, such as sensors, displays, motors, and other electronic modules, to perform specific tasks based on programmed instructions.</p>
+
+                <p>Through this technical orientation, the students gained essential knowledge of how processing units contribute to the functionality of their proposed thesis projects. This served as a foundation for understanding the integration of hardware and software, preparing them for more advanced discussions and practical activities involving programming, system control, and electronic project implementation.</p>
+            </section>
+
+            <!-- CHAPTER -->
+            <section class="a3-card" id="chapter-1">
+                <span class="a3-chapter-label">Chapter 3</span>
+                <h2>Documentation</h2>
+
+                <div class="a3-split">
+                    <div class="a3-slider">
+                        <div class="a3-slides">
+                            <figure class="a3-slide">
+                                <img src="images/ch3-1.jpg" alt="Microprocessor photo 1">
+                            </figure>
+                            <figure class="a3-slide">
+                                <img src="images/ch3-2.jpg" alt="Microprocessor photo 2">
+                            </figure>
+                        </div>
+
+                        <button class="a3-arrow prev" aria-label="Previous image">&#10094;</button>
+                        <button class="a3-arrow next" aria-label="Next image">&#10095;</button>
+                        <div class="a3-dots"></div>
+                    </div>
+
+                    <p>The session began with an introduction to the basic electronic components commonly used in circuit design and project development, including LEDs, resistors, capacitors, transistors, diodes, and other essential components. Each component was presented with an explanation of its primary function, characteristics, and role within an electronic circuit. The students were also introduced to the classification of electronic components, particularly the differences between passive and active components. Passive components, such as resistors and capacitors, were discussed in terms of their ability to regulate, store, or manage electrical energy without providing signal amplification. Meanwhile, active components, such as transistors and integrated circuits, were explained based on their ability to control, amplify, or process electrical signals. Through visual demonstrations and technical discussions, the students developed a better understanding of how these components work individually and interact with one another to form functional electronic circuits. This activity established a fundamental foundation for their succeeding hands-on exercises and proposed thesis project development.</p>
+                </div>
+            </section>
+
+            <!-- CONCLUSION -->
+            <section class="a3-card a3-conclusion" id="conclusion">
+                <h2>Conclusion</h2>
+                <p>The introduction to basic electronic components provided the students with essential knowledge of the fundamental elements used in electronic circuit design and development. Through the discussion of components such as LEDs, resistors, capacitors, transistors, and diodes, the students gained a clearer understanding of their individual functions and applications. The session also strengthened their knowledge of the differences between passive and active components, allowing them to recognize how each category contributes to the operation of an electronic system.</p>
+            </section>
+
+            <footer class="a3-footer">
+                &copy; 2026 Your Name. All rights reserved.
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // ===== Sliders (works for every .a3-slider) =====
+        document.querySelectorAll(".a3-slider").forEach(function (slider) {
+            const track = slider.querySelector(".a3-slides");
+            const slides = slider.querySelectorAll(".a3-slide");
+            const prevBtn = slider.querySelector(".prev");
+            const nextBtn = slider.querySelector(".next");
+            const dotsBox = slider.querySelector(".a3-dots");
+            let index = 0;
+            let startX = 0;
+
+            slides.forEach(function (_, i) {
+                const dot = document.createElement("button");
+                dot.className = "a3-dot";
+                dot.setAttribute("aria-label", "Go to image " + (i + 1));
+                dot.addEventListener("click", function () { goTo(i); });
+                dotsBox.appendChild(dot);
+            });
+            const dots = dotsBox.querySelectorAll(".a3-dot");
+
+            function goTo(i) {
+                index = (i + slides.length) % slides.length;
+                track.style.transform = "translateX(-" + index * 100 + "%)";
+                dots.forEach(function (d, n) {
+                    d.classList.toggle("active", n === index);
+                });
+            }
+
+            prevBtn.addEventListener("click", function () { goTo(index - 1); });
+            nextBtn.addEventListener("click", function () { goTo(index + 1); });
+
+            slider.setAttribute("tabindex", "0");
+            slider.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowLeft") goTo(index - 1);
+                if (e.key === "ArrowRight") goTo(index + 1);
+            });
+
+            slider.addEventListener("touchstart", function (e) {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+            slider.addEventListener("touchend", function (e) {
+                const diff = e.changedTouches[0].clientX - startX;
+                if (Math.abs(diff) > 50) goTo(diff > 0 ? index - 1 : index + 1);
+            });
+
+            goTo(0);
+        });
+
+        // ===== Highlight the current section in the sidebar menu =====
+        const menuLinks = document.querySelectorAll(".a3-menu a");
+        const sections = Array.from(menuLinks).map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+        });
+
+        function updateMenu() {
+            let current = 0;
+            sections.forEach(function (section, i) {
+                if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+                    current = i;
+                }
+            });
+            menuLinks.forEach(function (link, i) {
+                link.classList.toggle("active", i === current);
+            });
+        }
+
+        window.addEventListener("scroll", updateMenu, { passive: true });
+        updateMenu();
+    </script>
+
+</body>
+</html>

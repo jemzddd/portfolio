@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 4 - Network Topology and Physical Design</title>
+
+   
+    <link rel="stylesheet" href="style.css">
+    
+
+    <style>
+        /* ===== Layout ===== */
+        .a4-layout {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 30px;
+            align-items: start;
+
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 25px;
+        }
+
+        .a4-main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-width: 0;
+        }
+
+      
+        .a4-side {
+            position: sticky;
+            top: 30px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding: 25px;
+
+            background: rgba(5, 25, 48, 0.9);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .a4-side-title {
+            color: #a9d9ff;
+            font-size: 22px;
+            line-height: 1.3;
+        }
+
+        .a4-side-sub {
+            color: #91b9d8;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .a4-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .a4-menu a {
+            display: block;
+            padding: 9px 14px;
+
+            color: #c5d5e4;
+            font-size: 15px;
+            border-left: 3px solid transparent;
+            border-radius: 0 8px 8px 0;
+
+            transition: 0.25s ease;
+        }
+
+        .a4-menu a:hover {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.35);
+        }
+
+        .a4-menu a.active {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.5);
+            border-left-color: #80caff;
+        }
+
+        
+        .a4-pager {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(173, 216, 255, 0.25);
+        }
+
+        .a4-btn {
+            display: block;
+            width: 65%;
+            padding: 11px 20px;
+
+            background: linear-gradient(135deg, #b9e3ff, #75bfff);
+            color: #071b33;
+
+            border: none;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+        .a4-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(117, 191, 255, 0.3);
+        }
+
+        .a4-btn:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        
+        .a4-btn.home {
+            background: transparent;
+            color: #b9e3ff;
+            border: 2px solid #75bfff;
+        }
+
+        .a4-btn.home:hover {
+            background: rgba(117, 191, 255, 0.15);
+            color: #ffffff;
+        }
+
+        
+        .a4-tab {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .a4-tab-arrow {
+            display: inline-block;
+            margin-left: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .a4-tab.open .a4-tab-arrow {
+            transform: rotate(180deg);
+        }
+
+        .a4-tab-list {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px;
+            list-style: none;
+
+            background: rgba(30, 75, 115, 0.35);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 14px;
+        }
+
+        .a4-tab.open .a4-tab-list {
+            display: flex;
+        }
+
+        .a4-tab-list a {
+            display: block;
+            padding: 9px 14px;
+
+            color: #c5d5e4;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+            border-radius: 0 8px 8px 0;
+
+            transition: 0.25s ease;
+        }
+
+        .a4-tab-list a:hover {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.6);
+        }
+
+        .a4-tab-list a.current {
+            color: #ffffff;
+            background: rgba(30, 75, 115, 0.7);
+            border-left-color: #80caff;
+            pointer-events: none;
+        }
+
+        .a4-tab-list a:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        
+        .a4-card {
+            padding: 38px;
+
+            background: rgba(5, 25, 48, 0.88);
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .a4-card h2 {
+            color: #a9d9ff;
+            font-size: 26px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .a4-card p {
+            color: #d0dce8;
+            line-height: 1.8;
+        }
+
+        
+        .a4-hero {
+            padding: 55px 40px;
+            border-left: 5px solid #80caff;
+        }
+
+        .a4-hero .a4-kicker {
+            color: #8ecfff;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .a4-hero h1 {
+            color: #ffffff;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .a4-hero p {
+            max-width: 650px;
+            font-size: 17px;
+        }
+
+       
+        .a4-conclusion {
+            background: rgba(20, 65, 105, 0.5);
+            border-left: 5px solid #80caff;
+        }
+
+        .a4-chapter-label {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: #80caff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+       
+        .a4-figure {
+            margin: 26px 0 0;
+        }
+
+        .a4-figure a {
+            position: relative;
+            display: block;
+            overflow: hidden;
+
+            border-radius: 12px;
+            border: 1px solid rgba(173, 216, 255, 0.25);
+            background: rgba(3, 15, 30, 0.8);
+            cursor: zoom-in;
+        }
+
+        .a4-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.4s ease;
+        }
+
+        .a4-figure a:hover img {
+            transform: scale(1.02);
+        }
+
+        .a4-zoom {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            padding: 6px 14px;
+
+            background: rgba(185, 227, 255, 0.92);
+            color: #071b33;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .a4-figure figcaption {
+            margin-top: 12px;
+            color: #91b9d8;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        
+        .a4-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 26px;
+            list-style: none;
+        }
+
+        .a4-points li {
+            padding: 16px 18px;
+
+            background: rgba(30, 75, 115, 0.35);
+            border-left: 3px solid #80caff;
+            border-radius: 0 10px 10px 0;
+
+            color: #d0dce8;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .a4-points strong {
+            display: block;
+            color: #a9d9ff;
+            margin-bottom: 2px;
+        }
+
+        
+        .a4-download {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .a4-file-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 76px;
+            height: 92px;
+
+            background: rgba(30, 75, 115, 0.5);
+            border: 1px solid rgba(173, 216, 255, 0.35);
+            border-radius: 10px;
+
+            color: #80caff;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .a4-download h2 {
+            margin-bottom: 8px;
+        }
+
+        .a4-file-meta {
+            margin-top: 8px;
+            color: #91b9d8;
+            font-size: 14px;
+        }
+
+        .a4-dl-btn {
+            display: inline-block;
+            padding: 14px 30px;
+
+            background: linear-gradient(135deg, #b9e3ff, #75bfff);
+            color: #071b33;
+
+            border-radius: 30px;
+            font-weight: bold;
+            white-space: nowrap;
+
+            transition: 0.3s ease;
+        }
+
+        .a4-dl-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px rgba(117, 191, 255, 0.35);
+        }
+
+        .a4-dl-btn:focus-visible,
+        .a4-figure a:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        /* ===== Footer ===== */
+        .a4-footer {
+            padding: 10px 20px 30px;
+            background: transparent;
+            color: #9bb5ca;
+            font-size: 13px;
+            letter-spacing: 0;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 960px) {
+            .a4-layout {
+                grid-template-columns: 1fr;
+                padding: 25px 18px;
+            }
+
+            .a4-side {
+                position: static;
+                gap: 18px;
+            }
+
+            .a4-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .a4-menu a {
+                border-left: none;
+                border-radius: 20px;
+                padding: 7px 14px;
+                background: rgba(30, 75, 115, 0.35);
+            }
+
+            .a4-menu a.active {
+                background: rgba(30, 75, 115, 0.7);
+            }
+
+            .a4-pager {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .a4-pager .a4-btn.home { flex: 1; }
+            .a4-pager .a4-tab { flex: 1; }
+        }
+
+        @media (max-width: 760px) {
+            .a4-card { padding: 25px 20px; }
+            .a4-hero { padding: 35px 22px; }
+
+            .a4-download {
+                grid-template-columns: 1fr;
+                justify-items: start;
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .a4-pager { flex-direction: column; align-items: stretch; }
+            .a4-dl-btn { width: 100%; text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .a4-figure img,
+            .a4-tab-arrow { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="a4-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="a4-side">
+            <div>
+                <h2 class="a4-side-title">Activity 4</h2>
+                <p class="a4-side-sub">Network Topology and Physical Design</p>
+            </div>
+
+            <ul class="a4-menu">
+                <li><a href="#intro" class="active">Introduction</a></li>
+                <li><a href="#chapter-1">Physical Design</a></li>
+                <li><a href="#chapter-2">Logical Topology</a></li>
+                <li><a href="#download">Download File</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+            <div class="a4-pager">
+                <a href="index.html" class="a4-btn home">&#8962; Home</a>
+
+                <div class="a4-tab" id="a4Tab">
+                    <button type="button" class="a4-btn" id="a4TabBtn"
+                            aria-expanded="false" aria-controls="a4TabList">
+                        Activities <span class="a4-tab-arrow" aria-hidden="true">&#9662;</span>
+                    </button>
+                    <ul class="a4-tab-list" id="a4TabList">
+                        <li><a href="activity1.html">Activity 1</a></li>
+                        <li><a href="activity2.html">Activity 2</a></li>
+                        <li><a href="activity3.html">Activity 3</a></li>
+                        <li><a href="activity4.html" class="current">Activity 4</a></li>
+                        <li><a href="activity5.html">Activity 5</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="a4-main">
+
+            <!-- TITLE -->
+            <header class="a4-card a4-hero">
+                <p class="a4-kicker">Activity 4</p>
+                <h1>Network Topology and Physical Design Proposal</h1>
+                <p>A hierarchical network design based on the actual floor layout of the department.</p>
+            </header>
+
+            <!-- INTRODUCTION -->
+            <section class="a4-card" id="intro">
+                <h2>Introduction</h2>
+                <p>This activity presents a network redesign proposal for the renovating
+                    department. The design is based on the actual floor layout, with every
+                    room equipped with workstations, switches, and structured Ethernet
+                    cabling, and a centralized server room acting as the core of the network.
+                    The proposal combines a physical design, showing where devices are placed,
+                    with a logical design that organizes the network into core, distribution,
+                    and access layers. VLANs and DHCP are used to separate departments and
+                    manage IP addresses efficiently.</p>
+            </section>
+
+            <!-- CHAPTER 1: PHYSICAL -->
+            <section class="a4-card" id="chapter-1">
+                
+                <h2>Physical Layout &ndash; Department Floor Plan</h2>
+
+                <p>The floor plan below shows where the workstations and switches are placed
+                    in each area of the department. Physical separation of areas improves
+                    organization and makes troubleshooting easier, while Ethernet cabling
+                    provides reliable and high-speed connections.</p>
+
+                <figure class="a4-figure">
+                    <a href="images/ch4-2.jpg" target="_blank" rel="noopener"
+                       aria-label="Open the floor plan image in a new tab">
+                        <img src="images/ch4-2.jpg"
+                             alt="Department floor plan with switches and workstations connected by cabling">
+                        <span class="a4-zoom">Click to enlarge</span>
+                    </a>
+                    <figcaption>Figure 1. Physical network layout of the department</figcaption>
+                </figure>
+
+                <ul class="a4-points">
+                    <li><strong>Faculty and Staff Areas</strong>Dedicated workstations connected to access switches.</li>
+                    <li><strong>Student Research and Innovation Rooms</strong>High-density device support.</li>
+                    <li><strong>Testing Area</strong>Isolated for performance and security validation.</li>
+                    <li><strong>Server Room</strong>Houses the core switch, servers, and network services.</li>
+                    <li><strong>Security Laboratory</strong>Segmented to protect sensitive systems.</li>
+                </ul>
+            </section>
+
+            <!-- CHAPTER 2: LOGICAL -->
+            <section class="a4-card" id="chapter-2">
+                
+                <h2>Logical Network Topology</h2>
+
+                <p>The logical design follows a hierarchical topology. The core layer sits in
+                    the server room, distribution switches aggregate multiple access switches,
+                    and VLANs logically separate departments and functions. End devices connect
+                    to access switches, which forward traffic to the distribution switches for
+                    inter-VLAN routing, and the core switch routes traffic to the servers and
+                    external networks.</p>
+
+                <figure class="a4-figure">
+                    <a href="images/ch4-1.jpg" target="_blank" rel="noopener"
+                       aria-label="Open the logical topology image in a new tab">
+                        <img src="images/ch4-1.jpg"
+                             alt="Logical network topology diagram showing core, distribution, and access layers">
+                        <span class="a4-zoom">Click to enlarge</span>
+                    </a>
+                    <figcaption>Figure 2. Logical network topology diagram</figcaption>
+                </figure>
+
+                <ul class="a4-points">
+                    <li><strong>Scalability</strong>Easy to add new rooms or devices.</li>
+                    <li><strong>Security</strong>VLAN segmentation and controlled access.</li>
+                    <li><strong>Performance</strong>Reduced broadcast traffic and optimized routing.</li>
+                    <li><strong>Maintainability</strong>A clear structure simplifies troubleshooting.</li>
+                </ul>
+            </section>
+
+            <!-- DOWNLOAD -->
+            <section class="a4-card" id="download">
+                <div class="a4-download">
+                    <div class="a4-file-icon" aria-hidden="true">.PKT</div>
+
+                    <div>
+                        <h2>Download My Work</h2>
+                        <p>Open the Packet Tracer file to explore the full network design,
+                            including the devices, connections, and configuration.</p>
+                        <p class="a4-file-meta">Packet Tracer file (.pkt) &middot; requires Cisco Packet Tracer</p>
+                    </div>
+
+                    <a href="IMCED_TOPOLOGY.pkt"
+                       download="IMCED_TOPOLOGY.pkt"
+                       class="a4-dl-btn">&#11015; Download File</a>
+                </div>
+            </section>
+
+            <!-- CONCLUSION -->
+            <section class="a4-card a4-conclusion" id="conclusion">
+                <h2>Conclusion</h2>
+                <p>The proposed topology aligns the physical and logical design of the
+                    department effectively. It supports the operational needs of the renovating
+                    department while improving performance, security, and manageability, and it
+                    provides a future-proof networking solution that can grow with new rooms,
+                    workstations, and technologies.</p>
+            </section>
+
+            <footer class="a4-footer">
+                &copy; 2026 Your Name. All rights reserved.
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // ===== Activities tab (open / close) =====
+        const tab = document.getElementById("a4Tab");
+        const tabBtn = document.getElementById("a4TabBtn");
+
+        function setTab(open) {
+            tab.classList.toggle("open", open);
+            tabBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+
+        tabBtn.addEventListener("click", function () {
+            setTab(!tab.classList.contains("open"));
+        });
+
+        // Close when clicking outside the tab
+        document.addEventListener("click", function (e) {
+            if (!tab.contains(e.target)) setTab(false);
+        });
+
+        // Close with the Escape key
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                setTab(false);
+                tabBtn.focus();
+            }
+        });
+
+        // ===== Highlight the current section in the sidebar menu =====
+        const menuLinks = document.querySelectorAll(".a4-menu a");
+        const sections = Array.from(menuLinks).map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+        });
+
+        function updateMenu() {
+            let current = 0;
+            sections.forEach(function (section, i) {
+                if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+                    current = i;
+                }
+            });
+            menuLinks.forEach(function (link, i) {
+                link.classList.toggle("active", i === current);
+            });
+        }
+
+        window.addEventListener("scroll", updateMenu, { passive: true });
+        updateMenu();
+    </script>
+
+</body>
+</html>

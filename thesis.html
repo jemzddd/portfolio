@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Thesis | Jem Daysor</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/jpg" href="images/logo.png">
+    <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="My Portfolio Logo">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- THESIS HEADER CARD -->
+        <section class="profile-card">
+
+            <div class="personal-info">
+
+                <div class="info-item">
+                    <h1>MY THESIS</h1>
+                </div>
+
+                <div class="info-item">
+                    <h2>
+                        Development of an Anti-Cheating Surveillance System
+                        with Motion Detection and Noise Monitoring
+                        for Classroom Examination
+                    </h2>
+                </div>
+
+            </div>
+
+            <a href="index.html" class="about-button">
+                <span>←</span>
+                BACK TO HOME
+            </a>
+
+        </section>
+
+
+        <!-- THESIS SECTIONS -->
+        <section class="portfolio-sections">
+
+            <!-- SUMMARY -->
+            <div class="portfolio-box">
+                <h2>SUMMARY</h2>
+                <p>
+                    This capstone study, completed in December 2025 at the Technological
+                    University of the Philippines – Manila (Bachelor of Engineering Technology
+                    major in Computer Engineering Technology), addresses academic dishonesty
+                    during classroom examinations. Manual proctoring is limited by fatigue,
+                    distraction, and blind spots in the room, so some cheating goes unnoticed.
+                </p>
+                <p>
+                    To help proctors, our team built a prototype that watches the classroom and
+                    listens to it at the same time. A Jetson Orin Nano runs YOLOv8 on the live
+                    feed from a Dahua CCTV camera to detect suspicious movement, while an ESP32
+                    with a Grove Loudness Sensor flags abnormal noise levels. Alerts, timestamps,
+                    and incident records appear on a web-based dashboard so the proctor can
+                    respond in real time and review evidence later.
+                </p>
+                <p>
+                    The system was tested under simulated exam conditions and evaluated using the
+                    ISO/IEC 25010 software quality model. It received an overall weighted mean of
+                    4.38, rated "Very Acceptable."
+                </p>
+            </div>
+
+
+            <!-- ABSTRACT -->
+            <div class="portfolio-box">
+                <h2>ABSTRACT</h2>
+                <p>
+                    The rapid integration of technology in education has transformed how
+                    examinations are conducted, yet conventional test monitoring is still limited
+                    by poor coverage, human error, and the inability to detect subtle behaviors in
+                    real time. This study presents the development of an Anti-Cheating Surveillance
+                    System with Motion Detection and Noise Monitoring for classroom examination,
+                    combining sensors, AI processing, and IoT technology.
+                </p>
+                <p>
+                    The hardware includes the Jetson Orin Nano Developer Kit for video processing,
+                    an ESP32 microcontroller for wireless communication, a Dahua CCTV camera for
+                    real-time video capture, and a Grove Loudness Sensor for noise detection.
+                    YOLOv8 analyzes video frames for motion detection, while the sound sensor
+                    triggers alerts when abnormal audio is picked up. A web interface built with
+                    HTML and CSS lets the administrator monitor the system and store examination
+                    records, timestamps, and incidents for documentation and review.
+                </p>
+                <p>
+                    The system was evaluated using the ISO/IEC 25010 software quality model, with
+                    a Likert scale applied to results from an actual exam. The study supports the
+                    TUP research agenda on enhancing educational practices and the UN Sustainable
+                    Development Goal 4: Quality Education.
+                </p>
+                <p>
+                    <strong>Keywords:</strong> YOLOv8, modern surveillance, IoT,
+                    classroom examination, UN SDG 4
+                </p>
+            </div>
+
+
+            <!-- IMAGE SLIDER -->
+            <div class="portfolio-box thesis-wide">
+                <h2>THESIS GALLERY</h2>
+
+                <div class="cert-slider" id="certSlider">
+                    <div class="cert-track">
+                        <div class="cert-slide"><img src="images/th2.jpg" alt="Actual picture of the prototype"></div>
+                        <div class="cert-slide"><img src="images/th1.jpg" alt="System architecture"></div>
+                        <div class="cert-slide"><img src="images/th4.jpg" alt="Web monitoring dashboard"></div>
+                    </div>
+
+                    <button class="cert-btn prev" aria-label="Previous slide">‹</button>
+                    <button class="cert-btn next" aria-label="Next slide">›</button>
+
+                    <div class="cert-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- CONCLUSION -->
+            <div class="portfolio-box thesis-wide">
+                <h2>CONCLUSION</h2>
+                <p>
+                    The study successfully developed an Anti-Cheating Surveillance System with
+                    motion detection and noise monitoring for classroom examinations. By combining
+                    hardware sensors and software processing in one setup, the system automatically
+                    detects unusual movement and excessive noise and sends real-time alerts so
+                    proctors can react right away to possible cheating.
+                </p>
+                <p>
+                    Compared with manual proctoring alone, the system reduces human error and
+                    fatigue, minimizes blind spots, and provides objective, reviewable evidence of
+                    suspicious activity. Automated alerts and data logging make the exam
+                    environment more transparent, accountable, and fair.
+                </p>
+                <p>
+                    Test results confirmed that the motion detection module responded accurately
+                    within its coverage area and that the noise monitoring feature identified sound
+                    levels beyond the normal threshold. The system performed consistently across
+                    multiple trials, and the monitoring interface was user-friendly and responsive.
+                    Its overall evaluation score was 4.38 ("Very Acceptable"), with Functional
+                    Stability (4.52) and User Satisfaction (4.61) rated "Highly Acceptable."
+                </p>
+                <p>
+                    The study also produced complete documentation, including system design
+                    diagrams, hardware and software specifications, testing procedures, and
+                    guides for installation, operation, and future improvements.
+                </p>
+            </div>
+
+                        <!-- FULL PAPER DOWNLOAD -->
+            <div class="portfolio-box thesis-wide">
+                <h2>FULL PAPER</h2>
+                <p>
+                    Want to read the complete capstone study? Download the full
+                    document, including the literature review, methodology,
+                    results, and appendices.
+                </p>
+
+                <a href="Anti-Cheating-Surveillance-System.pdf"
+                   class="section-button"
+                   download>
+                    DOWNLOAD FULL PAPER ↓
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="portfolio-footer">
+            <p>© 2026 Jem Daysor | My Portfolio</p>
+        </footer>
+
+    </main>
+
+    <!-- IMAGE ZOOM VIEWER -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" aria-label="Close image">×</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+        const lightbox    = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+
+        document.querySelectorAll(".cert-slide img").forEach(img => {
+            img.addEventListener("click", () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("open");
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+        }
+
+        lightbox.addEventListener("click", closeLightbox);
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closeLightbox();
+        });
+    </script>
+
+    <script>
+        const slider = document.getElementById("certSlider");
+        const track  = slider.querySelector(".cert-track");
+        const dots   = slider.querySelectorAll(".dot");
+        const total  = dots.length;
+        let current  = 0;
+        let timer;
+
+        function goTo(index) {
+            current = (index + total) % total;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            dots.forEach((d, i) => d.classList.toggle("active", i === current));
+        }
+
+        function startAuto() { timer = setInterval(() => goTo(current + 1), 3500); }
+        function resetAuto() { clearInterval(timer); startAuto(); }
+
+        slider.querySelector(".next").addEventListener("click", () => { goTo(current + 1); resetAuto(); });
+        slider.querySelector(".prev").addEventListener("click", () => { goTo(current - 1); resetAuto(); });
+        dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); resetAuto(); }));
+
+        startAuto();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,897 @@
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-image:
+        linear-gradient(
+            rgba(7, 27, 51, 0.45),
+            rgba(7, 27, 51, 0.45)
+        ),
+        url("images/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    );
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    position: relative;
+
+    width: 715px;
+    height: 420px;
+
+    background: linear-gradient(
+        135deg,
+        #1B4168 0%,
+        #245783 45%,
+        #326F99 75%,
+        #477FA5 100%
+    );
+
+    border: 2px solid rgba(180, 215, 240, 0.45);
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.30),
+        inset 0 1px 8px rgba(255, 255, 255, 0.12);
+
+    transition: 0.3s ease;
+}
+
+/* PROFILE PICTURE */
+.profile-picture {
+    position: absolute;
+
+    top: 32px;
+    left: 38px;
+
+    width: 190px;
+    height: 190px;
+
+    border: 5px solid #ffffff;
+    border-radius: 50%;
+
+    background: #edf7fa;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.profile-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* PERSONAL INFORMATION */
+.personal-info {
+    position: absolute;
+
+    top: 20px;
+    left: 290px;
+
+    width: 250px;
+    text-align: center;
+}
+
+.info-item {
+    height: 125px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.info-item h2 {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    color: #F0F7FF;
+
+}
+
+/* MORE ABOUT ME BUTTON */
+.about-button {
+    position: absolute;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 240px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 2px solid #B8D8EE;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #b8d8e8,
+        #d5edf4
+    );
+
+    color: #102B46;
+
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    text-decoration: none;
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+.about-button span {
+    font-size: 21px;
+}
+
+.about-button:hover {
+    background: linear-gradient(
+        135deg,
+        #d5edf4,
+        #ffffff
+    );
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 768px) {
+
+    .container {
+        padding: 20px;
+    }
+
+    .profile-card {
+        width: 100%;
+        max-width: 500px;
+        height: 550px;
+    }
+
+    .profile-picture {
+        width: 150px;
+        height: 150px;
+
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .personal-info {
+        top: 205px;
+        left: 10%;
+        width: 80%;
+    }
+
+    .info-item {
+        height: 55px;
+    }
+
+    .info-item span {
+        font-size: 23px;
+    }
+
+    .about-button {
+        right: 50%;
+        bottom: 25px;
+        transform: translateX(50%);
+    }
+
+    .about-button:hover {
+        transform: translate(50%, -4px);
+    }
+}
+
+@media screen and (max-width: 400px) {
+
+    .profile-card {
+        height: 520px;
+    }
+
+    .info-item span {
+        font-size: 19px;
+    }
+
+    .about-button {
+        width: 210px;
+    }
+}
+
+/* =================================
+   RESUME PAGE DESIGN
+================================= */
+
+.resume-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 40px;
+
+    background: linear-gradient(
+        145deg,
+        #163B60,
+        #1E527A,
+        #326F99
+    );
+
+    border: 2px solid rgba(180, 215, 240, 0.4);
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.3),
+        inset 0 1px 8px rgba(255, 255, 255, 0.1);
+
+    color: #F0F7FF;
+}
+
+/* HEADER */
+
+.resume-header {
+    position: relative;
+    padding: 20px 0 35px;
+
+    border-bottom: 2px solid rgba(220, 240, 255, 0.4);
+}
+
+.header-content h1 {
+    font-size: 38px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.header-content h3 {
+    color: #B8D8EE;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.header-content p {
+    font-size: 15px;
+    color: #D5E8F7;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+
+    padding: 12px 22px;
+
+    background: linear-gradient(
+        135deg,
+        #B8D8E8,
+        #D5EDF4
+    );
+
+    color: #102B46;
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+    background: #FFFFFF;
+}
+
+/* RESUME SECTIONS */
+
+.resume-section {
+    padding: 30px 0;
+
+    border-bottom: 1px solid rgba(220, 240, 255, 0.25);
+}
+
+.resume-section h2 {
+    font-size: 21px;
+    letter-spacing: 2px;
+
+    color: #B8D8EE;
+
+    margin-bottom: 22px;
+}
+
+/* SECTION CONTENT */
+
+.resume-section p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #E2EFF8;
+}
+
+.resume-item {
+    margin-bottom: 25px;
+    padding-left: 20px;
+
+    border-left: 3px solid #A9D5EF;
+}
+
+.resume-item h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+    color: #FFFFFF;
+}
+
+.resume-item .date {
+    display: inline-block;
+    margin-bottom: 10px;
+
+    color: #B8D8EE;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.resume-item .description {
+    margin-top: 8px;
+    color: #D5E8F7;
+}
+
+/* SKILLS */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.skill-category {
+    padding: 20px;
+
+    background: rgba(7, 27, 51, 0.25);
+
+    border: 1px solid rgba(184, 216, 238, 0.25);
+    border-radius: 15px;
+}
+
+.skill-category h3 {
+    color: #FFFFFF;
+    margin-bottom: 15px;
+}
+
+.skill-category ul {
+    padding-left: 20px;
+}
+
+.skill-category li {
+    color: #D5E8F7;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.contact-details p {
+    padding: 12px 15px;
+
+    background: rgba(7, 27, 51, 0.25);
+
+    border-radius: 8px;
+    border: 1px solid rgba(184, 216, 238, 0.2);
+}
+
+/* FOOTER */
+
+.resume-footer {
+    text-align: center;
+    padding-top: 30px;
+
+    color: #B8D8EE;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 768px) {
+
+    .resume-container {
+        width: 95%;
+        padding: 25px;
+        margin: 20px auto;
+    }
+
+    .header-content h1 {
+        font-size: 28px;
+    }
+
+    .skills-container,
+    .contact-details {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-section h2 {
+        font-size: 18px;
+    }
+
+}
+
+@media screen and (max-width: 400px) {
+
+    .resume-container {
+        padding: 18px;
+    }
+
+    .header-content h1 {
+        font-size: 23px;
+    }
+
+    .header-content h3 {
+        font-size: 15px;
+    }
+
+}
+
+/* ========================================
+   INTERNSHIP PAGE
+======================================== */
+
+/* PAGE BACKGROUND */
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #071B33 0%,
+        #123B65 35%,
+        #1E6091 70%,
+        #4A90B8 100%
+    );
+
+    background-attachment: fixed;
+    color: #F0F7FF;
+}
+
+
+/* MAIN CONTAINER */
+
+.internship-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px;
+
+    background: linear-gradient(
+        135deg,
+        #1B4168 0%,
+        #245783 45%,
+        #326F99 75%,
+        #477FA5 100%
+    );
+
+    border: 1px solid rgba(180, 215, 240, 0.45);
+    border-radius: 25px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.internship-header {
+    text-align: center;
+    padding: 20px 10px 35px;
+    border-bottom: 1px solid rgba(220, 240, 255, 0.45);
+    margin-bottom: 35px;
+}
+
+.internship-header h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin: 25px 0 10px;
+    color: #FFFFFF;
+}
+
+.internship-header p {
+    font-size: 15px;
+    color: #D5E9FA;
+    letter-spacing: 1px;
+}
+
+
+/* BACK LINK */
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #D8ECFF;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.back-link:hover {
+    color: #FFFFFF;
+    transform: translateX(-5px);
+}
+
+
+/* ========================================
+   SECTION DESIGN
+======================================== */
+
+.internship-section {
+    margin-bottom: 35px;
+    padding: 25px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(180, 215, 240, 0.30);
+    border-radius: 18px;
+
+    transition: 0.3s ease;
+}
+
+.internship-section:hover {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.internship-section h2 {
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    color: #FFFFFF;
+
+    padding-bottom: 15px;
+    margin-top: 0;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid rgba(220, 240, 255, 0.45);
+}
+
+.internship-section p {
+    color: #E4F1FC;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.internship-section ul {
+    padding-left: 25px;
+    color: #E4F1FC;
+}
+
+.internship-section li {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 8px;
+}
+
+
+/* ========================================
+   INTERNSHIP INFORMATION
+======================================== */
+
+.internship-information {
+    margin-top: 25px;
+    padding: 20px;
+
+    background: rgba(7, 27, 51, 0.25);
+    border-radius: 12px;
+}
+
+.internship-information p {
+    margin: 10px 0;
+    text-align: left;
+}
+
+.internship-information strong {
+    color: #FFFFFF;
+}
+
+
+/* ========================================
+   ACTIVITY LIST
+======================================== */
+
+.section-description {
+    color: #E4F1FC;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.activity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px 25px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(180, 215, 240, 0.45);
+    border-radius: 15px;
+
+    transition: 0.3s ease;
+}
+
+.activity-row:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+.activity-row h3 {
+    color: #F0F7FF;
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+}
+
+
+/* VIEW BUTTON */
+
+.view-button {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #D8ECFF,
+        #A9D4F5
+    );
+
+    color: #071B33;
+
+    padding: 10px 25px;
+    min-width: 60px;
+
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    transition: 0.3s ease;
+}
+
+.view-button:hover {
+    background: #FFFFFF;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================
+   SKILLS AND LEARNING CARDS
+======================================== */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.learning-card {
+    padding: 22px;
+
+    background: rgba(7, 27, 51, 0.20);
+
+    border: 1px solid rgba(180, 215, 240, 0.30);
+    border-radius: 15px;
+
+    transition: 0.3s ease;
+}
+
+.learning-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-4px);
+}
+
+.learning-card h3 {
+    color: #FFFFFF;
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.learning-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   INTERNSHIP REFLECTION
+======================================== */
+
+.reflection-text {
+    padding: 5px 10px;
+}
+
+.reflection-text p {
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.internship-footer {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+
+    border-top: 1px solid rgba(220, 240, 255, 0.45);
+}
+
+.internship-footer p {
+    color: #D5E9FA;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+
+/* BACK TO RESUME BUTTON */
+
+.back-button {
+    display: inline-block;
+    text-decoration: none;
+
+    background: linear-gradient(
+        135deg,
+        #D8ECFF,
+        #A9D4F5
+    );
+
+    color: #071B33;
+
+    padding: 12px 28px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .internship-container {
+        padding: 25px 18px;
+        border-radius: 20px;
+    }
+
+    .internship-header h1 {
+        font-size: 25px;
+    }
+
+    .internship-section {
+        padding: 20px;
+    }
+
+    .internship-section h2 {
+        font-size: 16px;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 12px 8px;
+    }
+
+    .internship-container {
+        padding: 20px 12px;
+    }
+
+    .internship-header h1 {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .internship-header p {
+        font-size: 13px;
+    }
+
+    .internship-section {
+        padding: 16px;
+    }
+
+    .activity-row {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .activity-row h3 {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .view-button {
+        padding: 9px 15px;
+        font-size: 10px;
+    }
+
+}
+
